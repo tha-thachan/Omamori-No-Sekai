@@ -3109,14 +3109,14 @@ footer {
 @keyframes sparkBurst {
   0% {
     opacity: 0;
-    transform: translate3d(var(--x), var(--y), 0) scale(0.5) rotate(0deg);
+    transform: translate3d(-50%, -50%, 0) scale(0.5) rotate(0deg);
   }
   20% {
-    opacity: 0.95;
+    opacity: 0.96;
   }
   100% {
     opacity: 0;
-    transform: translate3d(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy)), 0) scale(1.15) rotate(var(--rot));
+    transform: translate3d(var(--dx), var(--dy), 0) scale(1.15) rotate(var(--rot));
   }
 }
 
@@ -3612,4 +3612,84 @@ footer {
     margin: 0 auto;
     transform: rotate(0deg);
   }
+}
+/* =====================================================================
+   PERBAIKAN RESPONSIF ANDROID, IPHONE, TABLET & LAPTOP (v13)
+   ===================================================================== */
+
+/* 1. Pastikan sudut foto arsip hero melengkung rata di keempat sudut pada Android & iOS */
+.hero-photo-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  transform: translateZ(0);
+}
+
+.hero-photo-frame img,
+.hero-photo img {
+  border-radius: 16px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* 2. Rapikan baris navigasi langkah (Sebelumnya · 01 / 05 · Berikutnya) agar sejajar 1 baris di HP */
+.step-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ctrl-count {
+  white-space: nowrap;
+  text-align: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-controls .ctrl-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .step-controls {
+    gap: 6px;
+  }
+
+  .step-controls .ctrl-btn {
+    padding: 8px 12px;
+    font-size: 0.76rem;
+  }
+
+  .ctrl-count {
+    font-size: 0.8rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    font-size: 0.86rem;
+    padding: 11px 18px;
+  }
+}
+
+/* 3. Pastikan partikel kanji & bunga tampil jelas di atas semua layer pada HP */
+.spark-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 200;
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--shu);
+  user-select: none;
+  will-change: transform, opacity;
+  animation: sparkBurst 0.9s var(--ease-smooth) forwards;
 }

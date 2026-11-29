@@ -65,9 +65,28 @@
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
     if (!audioCtx) audioCtx = new Ctx();
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
     return audioCtx;
   }
+
+  // Buka kunci Web Audio otomatis pada sentuhan pertama di Android & iPhone (iOS Safari)
+  function unlockMobileAudio() {
+    const ctx = getAudio();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    try {
+      const buf = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch (e) {}
+  }
+  ["touchstart", "pointerdown", "click"].forEach((evt) => {
+    window.addEventListener(evt, unlockMobileAudio, { once: true, passive: true });
+  });
 
   // 1) KOTO (Harpa petik Jepang) : untuk balik kartu, era, langkah DIY, & motif kain
   function playKoto(idx = 0, vol = 0.085) {
@@ -218,8 +237,8 @@
       const dx = Math.cos(angle) * dist;
       const dy = Math.sin(angle) * dist - 24;
       const rot = ((Math.random() - 0.5) * 60).toFixed(0) + "deg";
-      el.style.setProperty("--x", x + "px");
-      el.style.setProperty("--y", y + "px");
+      el.style.left = x.toFixed(1) + "px";
+      el.style.top = y.toFixed(1) + "px";
       el.style.setProperty("--dx", dx.toFixed(1) + "px");
       el.style.setProperty("--dy", dy.toFixed(1) + "px");
       el.style.setProperty("--rot", rot);

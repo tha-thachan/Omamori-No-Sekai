@@ -89,7 +89,7 @@
   });
 
   // 1) KOTO (Harpa petik Jepang) : untuk balik kartu, era, langkah DIY, & motif kain
-  function playKoto(idx = 0, vol = 0.085) {
+  function playKoto(idx = 0, vol = 0.165) {
     const ctx = getAudio();
     if (!ctx) return;
     const now = ctx.currentTime;
@@ -127,7 +127,7 @@
   // 2) KOTO GLISSANDO (Petikan harpa beruntun lembut) : untuk putar 360° & acak desain
   function playChord() {
     if (!soundOn) return;
-    [2, 3, 5, 6, 8].forEach((n, i) => setTimeout(() => playKoto(n, 0.06), i * 62));
+    [2, 3, 5, 6, 8].forEach((n, i) => setTimeout(() => playKoto(n, 0.125), i * 60));
   }
 
   // 3) HYŌSHIGI (Ketukan kayu tradisional Jepang) : untuk filter, checklist, & tombol ringan
@@ -149,7 +149,7 @@
     filter.Q.setValueAtTime(4.5, now);
 
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.11, now + 0.003);
+    gain.gain.linearRampToValueAtTime(0.19, now + 0.003);
     gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.085);
 
     osc.connect(filter);
@@ -171,7 +171,7 @@
       const gain = ctx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(baseFreq * ratio, now);
-      const v = idx === 0 ? 0.055 : 0.018 / idx;
+      const v = idx === 0 ? 0.125 : 0.042 / idx;
       gain.gain.setValueAtTime(0.0006, now);
       gain.gain.exponentialRampToValueAtTime(v, now + 0.008);
       gain.gain.exponentialRampToValueAtTime(0.0004, now + (idx === 0 ? 1.15 : 0.55));
@@ -210,7 +210,7 @@
 
   // Wrapper kompatibel agar panggilan playTone lama memetik Koto
   function playTone(idx = 0) {
-    playKoto(idx + 2, 0.075);
+    playKoto(idx + 2, 0.145);
   }
 
   const soundBtn = document.getElementById("soundToggle");
@@ -225,25 +225,29 @@
   });
 
 
-  /* === Efek Percikan Interaktif & Kelopak Sakura Halus (GPU-only) === */
-  function spawnSparkles(x, y, symbols = ["✿", "❀", "守", "福", "縁"]) {
-    const count = 7;
+  /* === Efek Percikan Interaktif Kanji & Bunga Sakura (GPU-only, Selalu Terlihat) === */
+  const sparkPalette = ["#b84a39", "#d6709a", "#c98b32", "#5d84a6", "#e084ac"];
+  function spawnSparkles(x, y, symbols = ["✿", "❀", "守", "福", "縁", "❁", "安"], customCount = 9) {
+    const count = customCount;
     for (let i = 0; i < count; i++) {
       const el = document.createElement("span");
       el.className = "spark-particle";
       el.textContent = symbols[i % symbols.length];
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-      const dist = 34 + Math.random() * 42;
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.55;
+      const dist = 42 + Math.random() * 58;
       const dx = Math.cos(angle) * dist;
-      const dy = Math.sin(angle) * dist - 24;
-      const rot = ((Math.random() - 0.5) * 60).toFixed(0) + "deg";
+      const dy = Math.sin(angle) * dist - 28;
+      const rot = ((Math.random() - 0.5) * 76).toFixed(0) + "deg";
+      const size = (0.98 + Math.random() * 0.48).toFixed(2) + "rem";
       el.style.left = x.toFixed(1) + "px";
       el.style.top = y.toFixed(1) + "px";
+      el.style.fontSize = size;
+      el.style.color = sparkPalette[i % sparkPalette.length];
       el.style.setProperty("--dx", dx.toFixed(1) + "px");
       el.style.setProperty("--dy", dy.toFixed(1) + "px");
       el.style.setProperty("--rot", rot);
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 950);
+      setTimeout(() => el.remove(), 1050);
     }
   }
 
@@ -253,26 +257,59 @@
     spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, symbols);
   }
 
-  /* === 2B. Gerbang Pembuka Interaktif (Omamori no Sekai) === */
+  /* === 2B. Gerbang Pembuka Interaktif : Tirai Noren & Torii Kuil (v29) === */
   const openingGate = document.getElementById("openingGate");
   const gateCharmBtn = document.getElementById("gateCharmBtn");
   const gateRipple = document.getElementById("gateRipple");
+  const gateRipple2 = document.getElementById("gateRipple2");
   const gateQuote = document.getElementById("gateQuote");
   const gateQuoteSub = document.getElementById("gateQuoteSub");
   const symBtns = document.querySelectorAll(".sym-btn");
   const gateEnterBtn = document.getElementById("gateEnterBtn");
   const replayGateBtn = document.getElementById("replayGateBtn");
+  const gateSoundToggle = document.getElementById("gateSoundToggle");
+  const gateSoundLabel = document.getElementById("gateSoundLabel");
+
+  function syncSoundUI() {
+    if (soundBtn) soundBtn.setAttribute("aria-pressed", String(soundOn));
+    if (soundIconSvg) soundIconSvg.innerHTML = soundOn ? soundOnPath : soundOffPath;
+    if (gateSoundToggle) {
+      gateSoundToggle.setAttribute("aria-pressed", String(soundOn));
+      gateSoundToggle.classList.toggle("muted", !soundOn);
+    }
+    if (gateSoundLabel) {
+      gateSoundLabel.textContent = soundOn ? "Suara Jepang: Aktif" : "Suara Jepang: Senyap";
+    }
+  }
+
+  if (gateSoundToggle) {
+    gateSoundToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      soundOn = !soundOn;
+      syncSoundUI();
+      if (soundOn) {
+        playFurin(1318.5);
+        spawnSparklesFromEl(gateSoundToggle, ["✿", "♪", "❀", "✦"], 6);
+      }
+    });
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener("click", () => {
+      setTimeout(syncSoundUI, 0);
+    });
+  }
 
   const openingBlessings = [
     {
       quote: "“Satu simpul kecil menyimpan doa yang panjang. Semoga langkahmu hari ini selalu tenang.”",
       sub: "守 · Mamoru : Perlindungan & Ketenangan",
-      play: () => playKoto(5, 0.08)
+      play: () => { playKoto(5, 0.16); setTimeout(() => playFurin(1396.9), 110); }
     },
     {
       quote: "“Setiap pertemuan baik berawal dari hati yang terbuka dan niat yang hangat.”",
       sub: "縁 · En : Ikatan & Pertemuan Bermakna",
-      play: () => playFurin(1318.5)
+      play: () => { playFurin(1318.5); setTimeout(() => playKoto(6, 0.14), 120); }
     },
     {
       quote: "“Keberuntungan kerap hadir pelan, menyertai mereka yang tekun merawat harapannya.”",
@@ -282,35 +319,47 @@
     {
       quote: "“Di tengah hari yang ramai, semoga selalu ada ruang hening untuk merasa aman.”",
       sub: "安 · An : Kedamaian & Keselamatan",
-      play: () => { playKoto(2, 0.075); setTimeout(() => playFurin(1174.66), 140); }
+      play: () => { playKoto(2, 0.15); setTimeout(() => playFurin(1174.66), 130); }
     }
   ];
 
   let symIdx = 0;
 
   function triggerRipple() {
-    gateRipple.classList.remove("pulse");
-    void gateRipple.offsetWidth;
-    gateRipple.classList.add("pulse");
+    [gateRipple, gateRipple2].forEach((r) => {
+      if (!r) return;
+      r.classList.remove("pulse");
+      void r.offsetWidth;
+      r.classList.add("pulse");
+    });
   }
 
   function selectSymbol(idx) {
     symIdx = idx % openingBlessings.length;
     const b = openingBlessings[symIdx];
-    gateQuote.textContent = b.quote;
-    gateQuoteSub.textContent = b.sub;
+    if (openingGate) openingGate.setAttribute("data-mood", String(symIdx));
+    if (gateQuote) {
+      gateQuote.textContent = b.quote;
+      gateQuote.classList.remove("fade-swap");
+      void gateQuote.offsetWidth;
+      gateQuote.classList.add("fade-swap");
+    }
+    if (gateQuoteSub) gateQuoteSub.textContent = b.sub;
     symBtns.forEach((btn, i) => btn.classList.toggle("active", i === symIdx));
-    gateQuote.classList.remove("fade-swap");
-    void gateQuote.offsetWidth;
-    gateQuote.classList.add("fade-swap");
+    if (gateCharmBtn) {
+      gateCharmBtn.classList.remove("charm-ring");
+      void gateCharmBtn.offsetWidth;
+      gateCharmBtn.classList.add("charm-ring");
+    }
     triggerRipple();
     b.play();
   }
 
   symBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
       selectSymbol(Number(btn.dataset.sym));
-      spawnSparklesFromEl(btn, ["✿", "❀", btn.textContent.trim(), "✦"]);
+      spawnSparklesFromEl(btn, ["✿", "❀", btn.textContent.trim(), "❁", "✦"], 10);
     });
   });
 
@@ -319,17 +368,17 @@
     const petalWrap = document.createElement("div");
     petalWrap.className = "ambient-petals";
     petalWrap.setAttribute("aria-hidden", "true");
-    const positions = [8, 22, 40, 62, 78, 91];
+    const positions = [6, 16, 28, 41, 55, 68, 81, 93];
     positions.forEach((leftPct, i) => {
       const p = document.createElement("span");
       p.className = "ambient-petal";
       p.style.left = leftPct + "%";
-      p.style.setProperty("--dur", (10 + (i % 4) * 2.4) + "s");
-      p.style.setProperty("--delay", (-i * 1.9) + "s");
-      p.style.setProperty("--sway", (i % 2 === 0 ? 28 : -28) + "px");
+      p.style.setProperty("--dur", (9.5 + (i % 4) * 2.2) + "s");
+      p.style.setProperty("--delay", (-i * 1.6) + "s");
+      p.style.setProperty("--sway", (i % 2 === 0 ? 30 : -30) + "px");
       petalWrap.appendChild(p);
     });
-    openingGate.insertBefore(petalWrap, openingGate.firstChild);
+    openingGate.appendChild(petalWrap);
   }
 
   // Kelopak sakura dingin melayang halus di latar area pembuka hero (ringan GPU-only)
@@ -350,27 +399,63 @@
     heroEl.insertBefore(hpWrap, heroEl.firstChild);
   }
 
-  gateCharmBtn.addEventListener("click", () => {
-    selectSymbol((symIdx + 1) % openingBlessings.length);
-    spawnSparklesFromEl(gateCharmBtn, ["✿", "守", "縁", "福", "安"]);
-  });
+  if (gateCharmBtn) {
+    gateCharmBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      selectSymbol((symIdx + 1) % openingBlessings.length);
+      spawnSparklesFromEl(gateCharmBtn, ["✿", "❀", "守", "縁", "福", "安", "❁"], 12);
+    });
+  }
 
-  gateEnterBtn.addEventListener("click", () => {
-    spawnSparklesFromEl(gateEnterBtn, ["✿", "✦", "福", "守"]);
-    playChord();
-    setTimeout(() => playFurin(1396.9), 220);
-    openingGate.classList.add("dismissed");
-    document.body.classList.remove("gate-locked");
-  });
+  // Klik di mana saja pada latar gerbang pembuka: petikan nada Koto + taburan kanji & bunga sakura!
+  let gateTapIdx = 0;
+  if (openingGate) {
+    openingGate.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      playKoto(gateTapIdx % kotoScale.length, 0.13);
+      gateTapIdx++;
+      spawnSparkles(e.clientX, e.clientY, ["✿", "❀", "守", "縁", "福", "安", "✦"], 8);
+    });
+  }
 
-  if (replayGateBtn) {
+  if (gateEnterBtn && openingGate) {
+    gateEnterBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      spawnSparklesFromEl(gateEnterBtn, ["✿", "❀", "福", "守", "縁", "✦"], 14);
+      playChord();
+      setTimeout(() => playFurin(1396.9), 200);
+      openingGate.classList.add("opening-split");
+      setTimeout(() => {
+        openingGate.classList.add("dismissed");
+        document.body.classList.remove("gate-locked");
+      }, 620);
+    });
+  }
+
+  if (replayGateBtn && openingGate) {
     replayGateBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
-      openingGate.classList.remove("dismissed");
+      openingGate.classList.remove("dismissed", "opening-split");
       document.body.classList.add("gate-locked");
       playFurin(1318.5);
     });
   }
+
+  // Interaksi Daftar Bab (目次): klik kartu bab -> ketukan hyoshigi + percikan bunga sakura
+  document.querySelectorAll(".toc-card").forEach((card, idx) => {
+    card.addEventListener("click", (e) => {
+      playHyoshigi(0.95 + (idx % 5) * 0.05);
+      spawnSparkles(e.clientX, e.clientY, ["✿", "❀", "守", "✦"], 6);
+    });
+  });
+
+  // Interaksi sentuhan lembut global untuk tombol/tautan utama di halaman pameran
+  document.addEventListener("click", (e) => {
+    if (openingGate && !openingGate.classList.contains("dismissed")) return;
+    const hit = e.target.closest(".btn, .filter-btn, .track-btn, .era-btn, .opt-chip, .diy-num-btn, .etika-trigger");
+    if (!hit) return;
+    spawnSparkles(e.clientX, e.clientY, ["✿", "❀", "守", "福", "✦"], 5);
+  });
 
   /* === 3. Mode Gelap / Terang === */
   const root = document.documentElement;

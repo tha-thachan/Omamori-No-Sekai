@@ -4023,7 +4023,13 @@ nav a {
 
 /* 10. 07 Glosarium & Kuis: kolom baca cukup lega + 4 opsi jawaban 2x2 simetris */
 .gloss-card {
-  grid-template-columns: 220px 188px 1fr;
+  width: 100%;
+  max-width: 100%;
+  grid-template-columns: minmax(170px, 210px) minmax(145px, 180px) minmax(0, 1fr);
+}
+
+.gloss-card > * {
+  min-width: 0;
 }
 
 .trivia-opts {
@@ -4743,6 +4749,39 @@ nav {
   }
   .photobox-mini-strip {
     max-width: 224px;
+  }
+}
+
+
+/* === PERBAIKAN GLOSARIUM RESPONSIF HP (ANDROID & IPHONE) & TABLET (v33) === */
+@media (max-width: 820px) {
+  .glossary-grid {
+    width: 100%;
+  }
+  .gloss-card {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 14px 12px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .gloss-card:hover,
+  .gloss-card.active {
+    padding-left: 16px;
+  }
+  .gloss-top {
+    gap: 8px;
+  }
+  .gloss-read {
+    white-space: normal;
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+  .gloss-def {
+    font-size: 0.86rem;
+    line-height: 1.58;
+    overflow-wrap: break-word;
+    word-break: normal;
   }
 }
 

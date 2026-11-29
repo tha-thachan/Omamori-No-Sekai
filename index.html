@@ -7,15 +7,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=29" />
-  <link rel="stylesheet" href="css/scroll-reveal.css?v=29" />
+  <link rel="stylesheet" href="css/style.css?v=31" />
+  <link rel="stylesheet" href="css/scroll-reveal.css?v=31" />
 </head>
 <body class="gate-locked">
   <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
 
-  <!-- GERBANG PEMBUKA INTERAKTIF : TIRAI NOREN & TORII KUIL (v29) -->
+  <!-- GERBANG PEMBUKA INTERAKTIF : TIRAI NOREN & TORII KUIL (v30 - Fit All Devices) -->
   <div class="opening-gate" id="openingGate" data-mood="0" role="dialog" aria-modal="true" aria-label="Pembukaan Omamori no Sekai">
-    <!-- Dua Tirai Shoji/Noren yang Bergeser Terbuka ke Kiri & Kanan -->
+    <!-- Dua Tirai Noren/Shoji yang Bergeser Terbuka ke Kiri & Kanan -->
     <div class="gate-curtain gate-curtain-left" aria-hidden="true">
       <div class="curtain-lattice"></div>
     </div>
@@ -23,48 +23,42 @@
       <div class="curtain-lattice"></div>
     </div>
 
-    <!-- Kaligrafi Vertikal Gaya Poster Pameran Jepang -->
+    <!-- Kaligrafi Vertikal Gaya Poster Pameran Jepang (khusus layar lega) -->
     <div class="gate-side-jp gate-side-left" aria-hidden="true">大衆文化展示会 · 案内</div>
     <div class="gate-side-jp gate-side-right" aria-hidden="true">御守りの世界 · お守り</div>
 
-    <!-- Kontrol Cepat Suara di Pojok Atas Gerbang -->
+    <!-- Kontrol Cepat Suara di Pojok Kanan Atas Gerbang -->
     <button type="button" class="gate-sound-pill" id="gateSoundToggle" aria-pressed="true" title="Nyalakan atau matikan alunan nada Jepang">
       <span class="gate-sound-dot"></span>
-      <span id="gateSoundLabel">Suara Jepang: Aktif</span>
+      <span id="gateSoundLabel">Suara: Aktif</span>
     </button>
 
-    <!-- Panggung Tengah Gerbang Kuil -->
+    <!-- Panggung Tengah Gerbang Kuil (otomatis pas 1 layar di semua device) -->
     <div class="gate-frame">
-      <!-- Ornamen Torii Minimalis & Tali Shimenawa + Kertas Shide -->
+      <!-- Ornamen Torii Minimalis & Tali Shimenawa ramping -->
       <div class="gate-torii-crest" aria-hidden="true">
-        <svg viewBox="0 0 360 66" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Palang atas Torii melengkung lembut -->
-          <path d="M22 14 Q180 28 338 14" stroke="var(--shu)" stroke-width="4.2" stroke-linecap="round"/>
-          <path d="M48 25 H312" stroke="var(--shu)" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.72"/>
-          <!-- Tiang samping tipis -->
-          <path d="M74 20 V56 M286 20 V56" stroke="var(--shu)" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.58"/>
-          <!-- Tali Shimenawa melengkung halus -->
-          <path d="M84 28 Q180 45 276 28" stroke="var(--kuchinashi-ink)" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.5"/>
-          <path d="M84 28 Q180 45 276 28" stroke="var(--shiro)" stroke-width="1.2" stroke-dasharray="5 5" stroke-linecap="round" stroke-opacity="0.75"/>
-          <!-- Kertas Shide kiri & kanan bergoyang -->
-          <path class="gate-shide" d="M126 35 L120 45 L127 48 L122 58" stroke="var(--shu)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.65"/>
-          <path class="gate-shide" d="M234 35 L240 45 L233 48 L238 58" stroke="var(--shu)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.65"/>
-          <!-- Medali tengah -->
-          <rect x="169" y="16" width="22" height="22" rx="5" fill="var(--shiro)" stroke="var(--shu)" stroke-width="1.5"/>
-          <text x="180" y="31" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="12" font-weight="700" fill="var(--shu)">縁</text>
+        <svg viewBox="0 0 360 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26 10 Q180 22 334 10" stroke="var(--shu)" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M52 20 H308" stroke="var(--shu)" stroke-width="2" stroke-linecap="round" stroke-opacity="0.72"/>
+          <path d="M78 15 V41 M282 15 V41" stroke="var(--shu)" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.56"/>
+          <path d="M88 22 Q180 36 272 22" stroke="var(--kuchinashi-ink)" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.48"/>
+          <path d="M88 22 Q180 36 272 22" stroke="var(--shiro)" stroke-width="1.1" stroke-dasharray="5 5" stroke-linecap="round" stroke-opacity="0.75"/>
+          <path class="gate-shide" d="M128 28 L123 35 L129 37 L125 44" stroke="var(--shu)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.65"/>
+          <path class="gate-shide" d="M232 28 L237 35 L231 37 L235 44" stroke="var(--shu)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.65"/>
+          <rect x="170" y="12" width="20" height="20" rx="5" fill="var(--shiro)" stroke="var(--shu)" stroke-width="1.4"/>
+          <text x="180" y="26" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="11" font-weight="700" fill="var(--shu)">縁</text>
         </svg>
       </div>
 
-      <div class="gate-kicker">Pameran Budaya Jepang · Taishū Bunka</div>
+      <div class="gate-kicker">Pameran Budaya Jepang</div>
       <div class="gate-jp">ようこそ · お守りの世界へ</div>
 
-      <!-- Omamori Gantung Interaktif dengan Aura & Riak Ganda -->
-      <button type="button" class="gate-charm-btn" id="gateCharmBtn" aria-label="Sentuh omamori untuk mendengar doa pembuka dan melihat percikan sakura">
+      <button type="button" class="gate-charm-btn" id="gateCharmBtn" aria-label="Sentuh omamori untuk mendengar doa pembuka">
         <span class="gate-aura" aria-hidden="true"></span>
         <span class="gate-ripple" id="gateRipple"></span>
         <span class="gate-ripple gate-ripple-2" id="gateRipple2"></span>
         <img
-          src="assets/logo-omamori.png?v=29"
+          src="assets/logo-omamori.png?v=31"
           alt="Logo Omamori no Sekai"
           class="gate-charm-img"
         />
@@ -83,10 +77,10 @@
         <button type="button" class="sym-btn" data-sym="2" title="Fuku: Keberuntungan">福</button>
         <button type="button" class="sym-btn" data-sym="3" title="An: Kedamaian">安</button>
       </div>
-      <div class="gate-hint">Ketuk omamori, 4 simbol kanji, atau area layar untuk bunyi Koto &amp; taburan bunga sakura ✿</div>
+      <div class="gate-hint">Ketuk omamori, simbol kanji, atau layar untuk nada Jepang &amp; bunga sakura ✿</div>
 
       <button type="button" class="gate-enter-btn" id="gateEnterBtn">
-        <span>Buka Tirai &amp; Masuk Pameran</span>
+        <span>Buka Tirai &amp; Masuk</span>
         <span class="gate-enter-arrow" aria-hidden="true">→</span>
       </button>
     </div>
@@ -96,22 +90,21 @@
     <div class="nav-inner">
       <a class="brand" href="#beranda" id="brandHomeLink" title="Kembali ke atas">
         <img
-          src="assets/logo-omamori.png?v=29"
+          src="assets/logo-omamori.png?v=31"
           alt="Logo Omamori no Sekai"
           class="brand-logo-img"
         />
         <span>Omamori no Sekai</span>
       </a>
       <nav aria-label="Navigasi utama">
-        <a href="#daftar-isi">Daftar Bab</a>
-        <a href="#makna">01 Makna</a>
-        <a href="#sejarah">02 Linimasa</a>
-        <a href="#jenis">03 Ragam</a>
-        <a href="#rakit">04 Rakit</a>
-        <a href="#etika">05 Etika</a>
-        <a href="#cara-buat">06 DIY</a>
-        <a href="#glosarium">07 Kuis</a>
-        <a href="photobox.html?v=29">08 Photobox</a>
+        <a href="#makna">Makna</a>
+        <a href="#sejarah">Linimasa</a>
+        <a href="#jenis">Jenis</a>
+        <a href="#rakit">Rakit</a>
+        <a href="#etika">Etika</a>
+        <a href="#cara-buat">DIY</a>
+        <a href="#glosarium">Glosarium</a>
+        <a href="photobox.html?v=31">Photobox</a>
       </nav>
       <div class="nav-controls">
         <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" title="Ganti mode gelap atau terang" aria-label="Ganti mode gelap atau terang">
@@ -160,6 +153,6 @@
     <button type="button" class="ctrl-btn" id="replayGateBtn" style="font-size:0.75rem;padding:4px 10px;">Buka Pembukaan ↻</button><span>Omamori no Sekai · お守りの世界</span>
   </footer>
 
-  <script src="js/loader.js?v=29"></script>
+  <script src="js/loader.js?v=31"></script>
 </body>
 </html>

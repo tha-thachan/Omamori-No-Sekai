@@ -31,28 +31,7 @@
   }, { passive: true });
   applyScrollEffects();
 
-  // Tambahkan efek cascade bertahap yang terasa mengalir pada tiap kelompok elemen
-  document.querySelectorAll(".meaning-row, .omamori-grid, .etika-list, .studio-grid, .diy-wrap, .color-grid, .glossary-grid, .team-grid").forEach((group) => {
-    Array.from(group.children).forEach((child, idx) => {
-      child.classList.add("reveal-item");
-      child.style.setProperty("--stagger", (idx % 6) * 85 + "ms");
-    });
-  });
-
-  const revealTargets = document.querySelectorAll(".reveal, .reveal-item");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.06, rootMargin: "0px 0px -36px 0px" });
-    revealTargets.forEach((el) => io.observe(el));
-  } else {
-    revealTargets.forEach((el) => el.classList.add("visible"));
-  }
+  // Scroll-reveal berulang (turun & naik + blur tipis) dikelola penuh oleh js/scroll-reveal.js
 
   /* === 2. Mesin Efek Suara Alat Musik Tradisional Jepang (Web Audio API) === */
   let audioCtx = null;
@@ -234,11 +213,11 @@
       el.className = "spark-particle";
       el.textContent = symbols[i % symbols.length];
       const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.55;
-      const dist = 42 + Math.random() * 58;
+      const dist = 40 + Math.random() * 54;
       const dx = Math.cos(angle) * dist;
-      const dy = Math.sin(angle) * dist - 28;
-      const rot = ((Math.random() - 0.5) * 76).toFixed(0) + "deg";
-      const size = (0.98 + Math.random() * 0.48).toFixed(2) + "rem";
+      const dy = Math.sin(angle) * dist - 26;
+      const rot = ((Math.random() - 0.5) * 72).toFixed(0) + "deg";
+      const size = (0.96 + Math.random() * 0.44).toFixed(2) + "rem";
       el.style.left = x.toFixed(1) + "px";
       el.style.top = y.toFixed(1) + "px";
       el.style.fontSize = size;
@@ -247,7 +226,7 @@
       el.style.setProperty("--dy", dy.toFixed(1) + "px");
       el.style.setProperty("--rot", rot);
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1050);
+      setTimeout(() => el.remove(), 1020);
     }
   }
 
@@ -257,7 +236,7 @@
     spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, symbols);
   }
 
-  /* === 2B. Gerbang Pembuka Interaktif : Tirai Noren & Torii Kuil (v29) === */
+  /* === 2B. Gerbang Pembuka Interaktif : Tirai Noren & Torii Kuil (v30) === */
   const openingGate = document.getElementById("openingGate");
   const gateCharmBtn = document.getElementById("gateCharmBtn");
   const gateRipple = document.getElementById("gateRipple");
@@ -278,7 +257,7 @@
       gateSoundToggle.classList.toggle("muted", !soundOn);
     }
     if (gateSoundLabel) {
-      gateSoundLabel.textContent = soundOn ? "Suara Jepang: Aktif" : "Suara Jepang: Senyap";
+      gateSoundLabel.textContent = soundOn ? "Suara: Aktif" : "Suara: Senyap";
     }
   }
 
@@ -363,7 +342,7 @@
     });
   });
 
-  // Tambahkan kelopak sakura lembut melayang di belakang dialog gerbang pembuka
+  // Kelopak sakura lembut melayang di belakang dialog gerbang pembuka
   if (openingGate && !openingGate.querySelector(".ambient-petals")) {
     const petalWrap = document.createElement("div");
     petalWrap.className = "ambient-petals";
@@ -381,7 +360,7 @@
     openingGate.appendChild(petalWrap);
   }
 
-  // Kelopak sakura dingin melayang halus di latar area pembuka hero (ringan GPU-only)
+  // Kelopak sakura dingin melayang halus di latar area pembuka hero
   const heroEl = document.querySelector(".hero");
   if (heroEl && !heroEl.querySelector(".hero-petals")) {
     const hpWrap = document.createElement("div");
@@ -407,7 +386,7 @@
     });
   }
 
-  // Klik di mana saja pada latar gerbang pembuka: petikan nada Koto + taburan kanji & bunga sakura!
+  // Sentuh/klik di mana saja pada layar gerbang pembuka: petikan nada Koto + taburan kanji & bunga sakura
   let gateTapIdx = 0;
   if (openingGate) {
     openingGate.addEventListener("click", (e) => {
@@ -441,15 +420,7 @@
     });
   }
 
-  // Interaksi Daftar Bab (目次): klik kartu bab -> ketukan hyoshigi + percikan bunga sakura
-  document.querySelectorAll(".toc-card").forEach((card, idx) => {
-    card.addEventListener("click", (e) => {
-      playHyoshigi(0.95 + (idx % 5) * 0.05);
-      spawnSparkles(e.clientX, e.clientY, ["✿", "❀", "守", "✦"], 6);
-    });
-  });
-
-  // Interaksi sentuhan lembut global untuk tombol/tautan utama di halaman pameran
+  // Sentuhan lembut percikan kanji & bunga pada tombol-tombol utama di halaman
   document.addEventListener("click", (e) => {
     if (openingGate && !openingGate.classList.contains("dismissed")) return;
     const hit = e.target.closest(".btn, .filter-btn, .track-btn, .era-btn, .opt-chip, .diy-num-btn, .etika-trigger");
@@ -641,6 +612,7 @@
         const hide = f !== "all" && c.dataset.cat !== f;
         c.classList.toggle("hidden", hide);
         if (!hide) {
+          c.classList.add("visible");
           c.classList.remove("card-pop");
           c.style.animationDelay = (visIdx * 45) + "ms";
           void c.offsetWidth;

@@ -1,5 +1,5 @@
 (function () {
-  const ASSET_VER = "29";
+  const ASSET_VER = "31";
 
   function withVer(url) {
     return url + (url.includes("?") ? "&" : "?") + "v=" + ASSET_VER;
@@ -45,7 +45,7 @@
         main.innerHTML =
           '<div style="padding:40px 20px;text-align:center;color:var(--hai);">' +
           "<p>Halaman ini memuat potongan folder <code>sections/</code>.</p>" +
-          "<p style='margin-top:8px;font-size:0.86rem;'>Buka lewat <strong>GitHub Pages</strong> atau <strong>Live Server</strong> agar semua bab tampil penuh.</p>" +
+          "<p style='margin-top:8px;font-size:0.86rem;'>Buka lewat <strong>GitHub Pages</strong> atau <strong>Live Server</strong> agar semua bagian tampil penuh.</p>" +
           "</div>";
       }
     }

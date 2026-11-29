@@ -1,5 +1,5 @@
 (function () {
-  const ASSET_VER = "31";
+  const ASSET_VER = "32";
 
   function withVer(url) {
     return url + (url.includes("?") ? "&" : "?") + "v=" + ASSET_VER;

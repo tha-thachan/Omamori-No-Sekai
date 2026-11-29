@@ -18,7 +18,7 @@
       --accent: #c45788;
       --accent-soft: #fcebf3;
       --accent-ink: #ffffff;
-      --header-bg: rgba(251, 246, 249, 0.86);
+      --header-bg: rgba(251, 246, 249, 0.88);
       --shadow: 0 10px 28px rgba(108, 66, 102, 0.08);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -33,7 +33,7 @@
       --accent: #ea8eb9;
       --accent-soft: rgba(234, 142, 185, 0.16);
       --accent-ink: #17141f;
-      --header-bg: rgba(23, 20, 31, 0.86);
+      --header-bg: rgba(23, 20, 31, 0.88);
       --shadow: 0 12px 32px rgba(8, 5, 16, 0.42);
     }
 
@@ -53,522 +53,196 @@
       transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
     }
 
-    /* Top Bar */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 16px;
-      background: var(--header-bg);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; background: var(--header-bg);
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
       border-bottom: 1px solid var(--line);
     }
 
     .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      color: var(--ink); font-size: 0.82rem; font-weight: 500; padding: 7px 13px;
+      border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
     }
 
-    .back-link:active { transform: scale(0.96); }
-
-    .brand-title {
-      text-align: center;
-      line-height: 1.2;
-    }
-
-    .brand-title strong {
-      display: block;
-      font-family: "Shippori Mincho", serif;
-      font-size: 0.98rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-title span {
-      font-size: 0.7rem;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-    }
+    .brand-title { text-align: center; line-height: 1.15; }
+    .brand-title strong { display: block; font-family: "Shippori Mincho", serif; font-size: 0.98rem; font-weight: 700; }
+    .brand-title span { font-size: 0.68rem; color: var(--accent); letter-spacing: 0.08em; }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
+    .icon-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-    .icon-btn:active { transform: scale(0.92); }
-    .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-
-    /* App Container */
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 14px 16px 28px;
-    }
-
-    .screen {
-      display: none;
-      animation: fadeUp 0.35s var(--ease);
-    }
-
+    .app-shell { max-width: 500px; margin: 0 auto; padding: 12px 14px 30px; }
+    .screen { display: none; animation: fadeUp 0.3s var(--ease); }
     .screen.active { display: block; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Pose Slots Bar */
-    .slots-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
+    .rail-label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.72rem; font-weight: 600; color: var(--muted);
+      letter-spacing: 0.05em; text-transform: uppercase; margin: 0 2px 7px;
     }
+    .rail-label strong { color: var(--accent); font-weight: 600; text-transform: none; letter-spacing: 0; }
 
+    .chip-rail {
+      display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .chip-rail::-webkit-scrollbar { display: none; }
+
+    .layout-chip {
+      flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 5px;
+      min-width: 72px; padding: 8px 10px; border-radius: 18px;
+      border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+      cursor: pointer; transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .layout-chip.active { border-color: var(--accent); background: var(--surface-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .layout-chip svg { width: 24px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .layout-chip.active svg { stroke: var(--accent); }
+    .layout-chip span { font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+
+    .slots-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(46px, 1fr)); gap: 7px; margin-bottom: 10px; }
     .slot-pill {
-      position: relative;
-      height: 58px;
-      border-radius: 16px;
-      border: 1.5px dashed var(--line);
-      background: var(--surface);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 2px;
-      cursor: pointer;
-      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+      position: relative; height: 50px; border-radius: 14px;
+      border: 1.5px dashed var(--line); background: var(--surface);
+      overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-
-    .slot-pill.filled {
-      border-style: solid;
-      border-color: var(--accent);
-    }
-
-    .slot-pill.target {
-      border-style: solid;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .slot-pill img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .slot-pill.filled { border-style: solid; border-color: var(--accent); }
+    .slot-pill.target { border-style: solid; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .slot-pill img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .slot-badge {
-      position: relative;
-      z-index: 2;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--accent);
+      position: relative; z-index: 2; font-size: 0.68rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; background: var(--surface-soft); color: var(--accent);
     }
-
     .slot-pill.filled .slot-badge {
-      position: absolute;
-      top: 5px;
-      left: 5px;
-      background: rgba(37, 31, 47, 0.72);
-      color: #fff;
-      font-size: 0.64rem;
-      padding: 1px 6px;
+      position: absolute; top: 4px; left: 4px; background: rgba(23, 20, 31, 0.72);
+      color: #fff; font-size: 0.6rem; padding: 1px 5px;
     }
 
-    .slot-sub {
-      font-size: 0.64rem;
-      color: var(--muted);
-    }
-
-    /* Viewfinder Card */
     .camera-card {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 26px;
-      overflow: hidden;
-      background: #1b1624;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 24px;
+      overflow: hidden; background: #1b1624; border: 1px solid var(--line);
+      box-shadow: var(--shadow); margin-bottom: 12px;
     }
-
-    #cameraVideo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform: scaleX(-1);
-      transition: filter 0.25s var(--ease);
-    }
-
+    #cameraVideo { width: 100%; height: 100%; object-fit: cover; display: block; transform: scaleX(-1); transition: filter 0.2s var(--ease); }
     #cameraVideo.unmirrored { transform: scaleX(1); }
 
     .cam-overlay-top {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 5;
-      pointer-events: none;
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 5; pointer-events: none;
     }
-
-    .cam-status {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #fff;
-      background: rgba(23, 20, 31, 0.58);
-      padding: 5px 11px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
-    }
-
-    .cam-tools {
-      display: flex;
-      gap: 8px;
-      pointer-events: auto;
-    }
-
+    .cam-status { font-size: 0.7rem; font-weight: 600; color: #fff; background: rgba(23, 20, 31, 0.62); padding: 5px 11px; border-radius: 999px; }
+    .cam-tools { display: flex; gap: 7px; pointer-events: auto; }
     .cam-mini-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(23, 20, 31, 0.58);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(23, 20, 31, 0.6); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
-
-    .cam-mini-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .cam-mini-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     .cam-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      gap: 10px;
-      color: #f4eef7;
-      background: radial-gradient(circle at 30% 20%, #37263d, #191522 72%);
-      z-index: 4;
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px; gap: 9px; color: #f4eef7;
+      background: radial-gradient(circle at 30% 20%, #37263d, #191522 72%); z-index: 4;
     }
-
     .cam-placeholder.hidden { display: none; }
-    .cam-placeholder p { font-size: 0.84rem; color: #d5c7e0; max-width: 260px; line-height: 1.5; }
+    .cam-placeholder p { font-size: 0.8rem; color: #d5c7e0; max-width: 240px; line-height: 1.45; }
 
     .countdown-layer {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(23, 20, 31, 0.28);
-      z-index: 8;
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+      background: rgba(23, 20, 31, 0.28); z-index: 8;
     }
-
     .countdown-layer.show { display: flex; }
-
     .countdown-num {
-      font-family: "Shippori Mincho", serif;
-      font-size: 4.5rem;
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
-      animation: popNum 0.85s var(--ease);
+      font-family: "Shippori Mincho", serif; font-size: 4.4rem; font-weight: 700; color: #fff;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); animation: popNum 0.8s var(--ease);
     }
-
     @keyframes popNum {
       0% { transform: scale(0.5); opacity: 0; }
       40% { transform: scale(1.12); opacity: 1; }
       100% { transform: scale(1); opacity: 0.92; }
     }
 
-    .flash-layer {
-      position: absolute;
-      inset: 0;
-      background: #fff;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 9;
-      transition: opacity 0.22s ease-out;
-    }
-
+    .flash-layer { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 9; transition: opacity 0.2s ease-out; }
     .flash-layer.flash { opacity: 0.92; transition: none; }
 
-    /* Horizontal Rails */
-    .rail-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin: 0 2px 8px;
-    }
-
-    .chip-rail {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 2px 10px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .chip-rail::-webkit-scrollbar { display: none; }
-
     .filter-chip {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.22s var(--ease);
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); font-size: 0.78rem; font-weight: 500; cursor: pointer;
     }
-
-    .filter-chip .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1px solid rgba(0,0,0,0.12);
-    }
-
-    .filter-chip.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-
-    /* Action Buttons */
-    .btn-primary {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 999px;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(196, 87, 136, 0.26);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.22s var(--ease), opacity 0.22s var(--ease);
-    }
-
-    .btn-primary:active { transform: scale(0.98); }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .secondary-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .btn-soft {
-      padding: 11px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
-    }
-
-    .btn-soft:active { transform: scale(0.97); }
-
-    .btn-next-strip {
-      margin-top: 10px;
-      width: 100%;
-      background: var(--surface-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
-      display: none;
-    }
-
-    .btn-next-strip.show { display: inline-flex; }
-
-    /* Screen 2: Strip Preview & 9 Themes */
-    .preview-stage {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .strip-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 245px;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 14px 34px rgba(37, 31, 47, 0.16);
-    }
-
-    #stripPreviewImg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .strip-meta-note {
-      margin-top: 10px;
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-align: center;
-    }
+    .filter-chip .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.14); }
+    .filter-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
     .theme-card {
-      flex: 0 0 auto;
-      width: 108px;
-      padding: 10px 8px;
-      border-radius: 18px;
-      border: 1.5px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+      flex: 0 0 auto; width: 96px; padding: 8px 7px; border-radius: 16px;
+      border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+      text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
     }
-
-    .theme-card.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-      transform: translateY(-2px);
-    }
-
+    .theme-card.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); transform: translateY(-2px); }
     .theme-swatch {
-      width: 100%;
-      height: 36px;
-      border-radius: 11px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Shippori Mincho", serif;
-      font-size: 0.9rem;
-      font-weight: 700;
+      width: 100%; height: 34px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Shippori Mincho", serif; font-size: 0.88rem; font-weight: 700;
     }
+    .theme-name { font-size: 0.69rem; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
-    .theme-name {
-      font-size: 0.74rem;
-      font-weight: 600;
-      line-height: 1.25;
+    .btn-primary {
+      width: 100%; padding: 13px 18px; border-radius: 999px; border: none;
+      background: var(--accent); color: var(--accent-ink); font-family: inherit;
+      font-size: 0.92rem; font-weight: 600; cursor: pointer;
+      box-shadow: 0 10px 22px rgba(196, 87, 136, 0.24);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .retake-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 4px 0 14px;
-      flex-wrap: wrap;
+    .secondary-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 9px; }
+    .btn-soft {
+      padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); font-family: inherit;
+      font-size: 0.8rem; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
+    .btn-next-strip {
+      margin-top: 9px; width: 100%; background: var(--surface-soft);
+      border-color: var(--accent); color: var(--accent); font-weight: 600; display: none;
+    }
+    .btn-next-strip.show { display: inline-flex; }
 
+    .preview-stage {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+      padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; margin-bottom: 12px;
+    }
+    .strip-wrap {
+      position: relative; width: 100%; max-width: 280px; border-radius: 12px;
+      overflow: hidden; box-shadow: 0 14px 34px rgba(37, 31, 47, 0.16);
+    }
+    #stripPreviewImg { width: 100%; height: auto; display: block; }
+
+    .retake-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
     .retake-chip {
-      font-size: 0.74rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-      cursor: pointer;
+      font-size: 0.7rem; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer;
     }
-
-    .retake-chip:hover { border-color: var(--accent); color: var(--accent); }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--ink);
-      color: var(--bg);
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 10px 18px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 90;
-      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
-      white-space: nowrap;
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px);
+      background: var(--ink); color: var(--bg); font-size: 0.78rem; font-weight: 500;
+      padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; z-index: 90;
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); white-space: nowrap;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     #galleryInput, #singleSlotInput { display: none; }
     #workCanvas { display: none; }
@@ -581,48 +255,41 @@
       <strong>Photobox</strong>
       <span>お守りの世界</span>
     </div>
-    <button type="button" class="icon-btn" id="themeToggle" aria-label="Ganti mode terang atau gelap" title="Ganti mode">
+    <button type="button" class="icon-btn" id="themeToggle" aria-label="Ganti mode">
       <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
   </header>
 
   <main class="app-shell">
-    <!-- LAYAR 1: JEPRET KAMERA -->
-    <section id="screenCapture" class="screen active" aria-label="Layar Kamera">
-      <div class="slots-bar" id="slotsBar">
-        <button type="button" class="slot-pill target" data-slot="0" aria-label="Pose 01">
-          <span class="slot-badge">01</span>
-          <span class="slot-sub">Pose 1</span>
-        </button>
-        <button type="button" class="slot-pill" data-slot="1" aria-label="Pose 02">
-          <span class="slot-badge">02</span>
-          <span class="slot-sub">Pose 2</span>
-        </button>
-        <button type="button" class="slot-pill" data-slot="2" aria-label="Pose 03">
-          <span class="slot-badge">03</span>
-          <span class="slot-sub">Pose 3</span>
-        </button>
+    <!-- LAYAR 1: BENTUK & KAMERA -->
+    <section id="screenCapture" class="screen active" aria-label="Kamera Photobox">
+      <div class="rail-label">
+        <span>Bentuk</span>
+        <strong id="activeLayoutName1">Strip 4</strong>
       </div>
+      <div class="chip-rail" id="layoutRail1"></div>
+
+      <div class="slots-bar" id="slotsBar"></div>
 
       <div class="camera-card">
         <video id="cameraVideo" playsinline autoplay muted></video>
         <div class="cam-overlay-top">
-          <span class="cam-status" id="camStatus">Siap · 3 Pose</span>
+          <span class="cam-status" id="camStatus">0 / 4</span>
           <div class="cam-tools">
-            <button type="button" class="cam-mini-btn" id="btnMirror" title="Balik cermin" aria-label="Balik cermin">
+            <button type="button" class="cam-mini-btn" id="btnMirror" title="Cermin" aria-label="Balik cermin">
               <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7l-5 5 5 5V7z"/><path d="M16 7l5 5-5 5V7z"/></svg>
             </button>
-            <button type="button" class="cam-mini-btn" id="btnFlipCam" title="Ganti kamera depan atau belakang" aria-label="Ganti kamera">
+            <button type="button" class="cam-mini-btn" id="btnFlipCam" title="Ganti kamera" aria-label="Ganti kamera">
               <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
             </button>
           </div>
         </div>
         <div class="cam-placeholder" id="camPlaceholder">
-          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ea8eb9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ea8eb9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
             <circle cx="12" cy="13" r="4"/>
           </svg>
-          <p id="camPlaceholderMsg">Aktifkan kamera untuk langsung jepret 3 pose, atau pakai foto dari galeri HP.</p>
+          <p id="camPlaceholderMsg">Aktifkan kamera atau pilih foto dari galeri HP.</p>
           <button type="button" class="btn-soft" id="btnEnableCam" style="background:#ea8eb9;color:#17141f;border:none;font-weight:600;">Aktifkan Kamera</button>
         </div>
         <div class="countdown-layer" id="countdownLayer">
@@ -632,94 +299,289 @@
       </div>
 
       <div class="rail-label">
-        <span>Filter Warna</span>
-        <span id="activeFilterName">Asli</span>
+        <span>Filter</span>
+        <strong id="activeFilterName1">Asli</strong>
       </div>
       <div class="chip-rail" id="filterRail1"></div>
 
-      <button type="button" class="btn-primary" id="btnStartShoot">Mulai Jepret 3 Pose</button>
-      <button type="button" class="btn-soft btn-next-strip" id="btnGoPreview">Lihat Hasil Photostrip →</button>
+      <button type="button" class="btn-primary" id="btnStartShoot">Jepret 4 Pose</button>
+      <button type="button" class="btn-soft btn-next-strip" id="btnGoPreview">Lihat Hasil →</button>
 
       <div class="secondary-row">
-        <button type="button" class="btn-soft" id="btnGallery">Ambil dari Galeri</button>
-        <button type="button" class="btn-soft" id="btnDemoPhotos">Coba Foto Demo</button>
+        <button type="button" class="btn-soft" id="btnGallery">Galeri</button>
+        <button type="button" class="btn-soft" id="btnDemoPhotos">Coba Demo</button>
       </div>
     </section>
 
-    <!-- LAYAR 2: PILIH GAYA STRIP & UNDUH -->
-    <section id="screenResult" class="screen" aria-label="Layar Hasil Photostrip">
+    <!-- LAYAR 2: TEMA, BENTUK, FILTER & UNDUH -->
+    <section id="screenResult" class="screen" aria-label="Hasil Photobox">
       <div class="preview-stage">
         <div class="strip-wrap">
           <img id="stripPreviewImg" alt="Pratinjau Photostrip Omamori no Sekai" />
         </div>
-        <div class="strip-meta-note">HD 1200 × 3200 px · Otomatis lengkap dengan QR web pameran</div>
-      </div>
-
-      <div class="retake-row">
-        <button type="button" class="retake-chip" data-replace="0">Ganti Pose 01</button>
-        <button type="button" class="retake-chip" data-replace="1">Ganti Pose 02</button>
-        <button type="button" class="retake-chip" data-replace="2">Ganti Pose 03</button>
+        <div class="retake-row" id="retakeRow"></div>
       </div>
 
       <div class="rail-label">
-        <span>Pilih Gaya Strip (9 Tema)</span>
-        <span id="activeThemeName">Sakura Purikura</span>
+        <span>Bentuk</span>
+        <strong id="activeLayoutName2">Strip 4</strong>
+      </div>
+      <div class="chip-rail" id="layoutRail2"></div>
+
+      <div class="rail-label">
+        <span>Tema</span>
+        <strong id="activeThemeName">Sakura Cloud</strong>
       </div>
       <div class="chip-rail" id="themeRail"></div>
 
-      <div class="rail-label" style="margin-top:6px;">
-        <span>Filter Warna</span>
-        <span id="activeFilterName2">Asli</span>
+      <div class="rail-label">
+        <span>Filter</span>
+        <strong id="activeFilterName2">Asli</strong>
       </div>
       <div class="chip-rail" id="filterRail2"></div>
 
-      <button type="button" class="btn-primary" id="btnDownload" style="margin-top:8px;">Unduh Photostrip HD (PNG)</button>
+      <button type="button" class="btn-primary" id="btnDownload" style="margin-top:6px;">Unduh Foto</button>
       <div class="secondary-row">
         <button type="button" class="btn-soft" id="btnRetakeAll">← Foto Ulang</button>
-        <button type="button" class="btn-soft" id="btnGalleryResult">Ganti dari Galeri</button>
+        <button type="button" class="btn-soft" id="btnGalleryResult">Ganti Galeri</button>
       </div>
     </section>
   </main>
 
   <input type="file" id="galleryInput" accept="image/*" multiple />
   <input type="file" id="singleSlotInput" accept="image/*" />
-  <canvas id="workCanvas" width="1200" height="3200"></canvas>
+  <canvas id="workCanvas"></canvas>
   <div class="toast" id="toast"></div>
 
   <script>
     (function () {
       // Verified 33x33 QR Code Matrix (V4-M) -> https://tha-thachan.github.io/Omamori-No-Sekai/
       const QR_MATRIX = ["111111100010001110110011001111111", "100000101011010111011101001000001", "101110100110000100010000001011101", "101110100011010001010011001011101", "101110101111010001000111001011101", "100000100101101001000101101000001", "111111101010101010101010101111111", "000000000001111011101100000000000", "101010100101000111011101000010010", "011111001111000010101000111100011", "111101101111010001001010010100111", "110101000101100100001111111010000", "000010110100000100010111111011001", "001111001111100101010100111000101", "110000110100010000000010010111111", "011001010110010101010111101010010", "011001110000000011001100111000000", "101100010100010011000000001100011", "101110100011000010101100010000111", "110000010110101011101111001110000", "001111110011001110111010101001010", "010111010111110110111100111100111", "100110101100010110111110011111011", "010000000010000011001110010110001", "101101110000111111011100111111010", "000000001111001000101001100011011", "111111100100011011000101101010111", "100000100110111000010000100010001", "101110101101100000000000111111010", "101110100011000101010001000011011", "101110101011110000000010000010001", "100000100010011101110100001010010", "111111101010000011001101111010011"];
+      const ASSET_VER = "22";
+      const STICKER_KEYS = ["ch_bunny", "ch_cherry", "ch_clover", "ch_frog", "ch_ichigo", "ch_miko_fox", "ch_neko", "fd_dango", "fd_kingyo", "fd_neko", "fd_onigiri", "fd_ramen", "fd_ramune", "fd_taiyaki", "ink_daruma", "ink_ema", "ink_fan", "ink_kitsune", "ink_lantern", "ink_sakura", "ink_sushi", "oma_lavender", "oma_love", "oma_pink", "wc_bell", "wc_bridge", "wc_chozuya", "wc_cloud", "wc_coin", "wc_koi", "wc_komainu", "wc_lantern", "wc_mikoshi", "wc_omikuji", "wc_rattle", "wc_ribbon", "wc_shimenawa", "wc_shrine", "wc_torii", "wc_wagasa"];
 
+      // Internal crisp HD export scale (backend only)
+      const LAYOUTS = [
+        { id: "polaroid", label: "Polaroid", count: 1, w: 1200, h: 1580, outScale: 1.25, svg: '<rect x="3" y="2" width="18" height="24" rx="2"/><rect x="6" y="5" width="12" height="13" rx="1.5"/>' },
+        { id: "strip3",   label: "Strip 3",  count: 3, w: 1200, h: 2920, outScale: 1.25, svg: '<rect x="5" y="1.5" width="14" height="25" rx="2"/><rect x="8" y="4" width="8" height="5" rx="1"/><rect x="8" y="10.5" width="8" height="5" rx="1"/><rect x="8" y="17" width="8" height="5" rx="1"/>' },
+        { id: "strip4",   label: "Strip 4",  count: 4, w: 1200, h: 3280, outScale: 1.25, svg: '<rect x="5" y="1.5" width="14" height="25" rx="2"/><rect x="8" y="3.5" width="8" height="4" rx="0.8"/><rect x="8" y="8.8" width="8" height="4" rx="0.8"/><rect x="8" y="14.1" width="8" height="4" rx="0.8"/><rect x="8" y="19.4" width="8" height="4" rx="0.8"/>' },
+        { id: "grid4",    label: "Grid 4",   count: 4, w: 1500, h: 2040, outScale: 1.20, svg: '<rect x="2" y="2" width="20" height="24" rx="2"/><rect x="5" y="5" width="6" height="7" rx="1"/><rect x="13" y="5" width="6" height="7" rx="1"/><rect x="5" y="13.5" width="6" height="7" rx="1"/><rect x="13" y="13.5" width="6" height="7" rx="1"/>' },
+        { id: "double6",  label: "Double 6", count: 6, w: 1560, h: 2360, outScale: 1.20, svg: '<rect x="2" y="1.5" width="20" height="25" rx="2"/><rect x="5" y="4" width="6" height="5" rx="0.8"/><rect x="13" y="4" width="6" height="5" rx="0.8"/><rect x="5" y="10.5" width="6" height="5" rx="0.8"/><rect x="13" y="10.5" width="6" height="5" rx="0.8"/><rect x="5" y="17" width="6" height="5" rx="0.8"/><rect x="13" y="17" width="6" height="5" rx="0.8"/>' }
+      ];
+
+      // 10 Curated Filters: Original, Bright, Dreamy Soft Blur, Pastel Glow, Film Grain, Vintage, B&W, Mono Grain
       const FILTERS = [
-        { id: "none", label: "Asli", dot: "#d8d4de", css: "none" },
-        { id: "sakura", label: "Sakura Airy", dot: "#f7c4db", css: "brightness(1.07) contrast(0.95) saturate(1.12) hue-rotate(-6deg)" },
-        { id: "mint", label: "Fuji Mint", dot: "#b8e4d8", css: "brightness(1.05) contrast(0.97) saturate(0.92) hue-rotate(8deg)" },
-        { id: "analog", label: "Analog", dot: "#e7c9a7", css: "brightness(1.03) contrast(1.06) sepia(0.22) saturate(1.08)" },
-        { id: "bw", label: "Zine B&W", dot: "#494552", css: "grayscale(1) contrast(1.12) brightness(1.04)" }
+        {
+          id: "none", label: "Asli", dot: "#dedbe4",
+          videoCss: "none", canvasCss: "none",
+          px: { b: 1.0, c: 1.0, s: 1.0, gray: 0, sep: 0 },
+          blurSoft: 0, bloom: 0, grain: 0, vig: 0, tint: ""
+        },
+        {
+          id: "cerah", label: "Cerah", dot: "#fff6d9",
+          videoCss: "brightness(1.16) contrast(1.03) saturate(1.08)",
+          canvasCss: "brightness(1.15) contrast(1.03) saturate(1.08)",
+          px: { b: 1.15, c: 1.03, s: 1.08, gray: 0, sep: 0 },
+          blurSoft: 0, bloom: 0.14, grain: 0, vig: 0, tint: "rgba(255,252,245,0.08)"
+        },
+        {
+          id: "softblur", label: "Soft Blur", dot: "#f4e6fa",
+          videoCss: "brightness(1.09) contrast(0.95) saturate(1.04) blur(0.8px)",
+          canvasCss: "brightness(1.08) contrast(0.95) saturate(1.04)",
+          px: { b: 1.08, c: 0.95, s: 1.04, gray: 0, sep: 0 },
+          blurSoft: 0.42, bloom: 0.34, grain: 0.02, vig: 0.05, tint: "rgba(255,244,252,0.09)"
+        },
+        {
+          id: "dreamypink", label: "Dreamy Pink", dot: "#f9c6de",
+          videoCss: "brightness(1.11) contrast(0.95) saturate(1.12) hue-rotate(-6deg) blur(0.45px)",
+          canvasCss: "brightness(1.10) contrast(0.95) saturate(1.12) hue-rotate(-6deg)",
+          px: { b: 1.10, c: 0.95, s: 1.12, gray: 0, sep: 0 },
+          blurSoft: 0.24, bloom: 0.24, grain: 0.02, vig: 0, tint: "rgba(255,198,224,0.11)"
+        },
+        {
+          id: "milkglow", label: "Milk Glow", dot: "#fff1e6",
+          videoCss: "brightness(1.14) contrast(0.90) saturate(0.94)",
+          canvasCss: "brightness(1.13) contrast(0.90) saturate(0.94)",
+          px: { b: 1.13, c: 0.90, s: 0.94, gray: 0, sep: 0.05 },
+          blurSoft: 0.14, bloom: 0.22, grain: 0, vig: 0, tint: "rgba(255,248,242,0.12)"
+        },
+        {
+          id: "filmgrain", label: "Film Grain", dot: "#d9bc9c",
+          videoCss: "brightness(1.02) contrast(1.12) sepia(0.20) saturate(1.12)",
+          canvasCss: "brightness(1.02) contrast(1.12) sepia(0.20) saturate(1.12)",
+          px: { b: 1.02, c: 1.12, s: 1.10, gray: 0, sep: 0.20 },
+          blurSoft: 0, bloom: 0, grain: 0.22, vig: 0.18, tint: "rgba(255,204,150,0.07)"
+        },
+        {
+          id: "fujimint", label: "Fuji Mint", dot: "#b8e6d7",
+          videoCss: "brightness(1.06) contrast(0.98) saturate(0.94) hue-rotate(8deg)",
+          canvasCss: "brightness(1.06) contrast(0.98) saturate(0.94) hue-rotate(8deg)",
+          px: { b: 1.06, c: 0.98, s: 0.94, gray: 0, sep: 0 },
+          blurSoft: 0, bloom: 0.08, grain: 0.09, vig: 0.07, tint: "rgba(182,236,220,0.08)"
+        },
+        {
+          id: "kyotowarm", label: "Kyoto Warm", dot: "#cbb098",
+          videoCss: "brightness(1.01) contrast(1.08) sepia(0.28) saturate(0.92)",
+          canvasCss: "brightness(1.01) contrast(1.08) sepia(0.28) saturate(0.92)",
+          px: { b: 1.01, c: 1.08, s: 0.92, gray: 0, sep: 0.28 },
+          blurSoft: 0.10, bloom: 0.08, grain: 0.18, vig: 0.20, tint: "rgba(242,196,152,0.08)"
+        },
+        {
+          id: "hitamputih", label: "Hitam Putih", dot: "#3c3944",
+          videoCss: "grayscale(1) contrast(1.14) brightness(1.05)",
+          canvasCss: "grayscale(1) contrast(1.14) brightness(1.05)",
+          px: { b: 1.05, c: 1.14, s: 0, gray: 1, sep: 0 },
+          blurSoft: 0, bloom: 0, grain: 0.03, vig: 0.08, tint: ""
+        },
+        {
+          id: "monograin", label: "Mono Grain", dot: "#676272",
+          videoCss: "grayscale(1) contrast(1.22) brightness(1.02) blur(0.35px)",
+          canvasCss: "grayscale(1) contrast(1.22) brightness(1.02)",
+          px: { b: 1.02, c: 1.22, s: 0, gray: 1, sep: 0 },
+          blurSoft: 0.18, bloom: 0.12, grain: 0.26, vig: 0.24, tint: ""
+        }
       ];
 
+      // 10 Themes: 40 unique smooth icons in clean side lanes + thin photo frame border + 10 unique outer borders
       const THEMES = [
-        { id: "sakura", name: "Sakura Purikura", jp: "桜", swBg: "#fcebf3", swFg: "#c45788" },
-        { id: "matcha", name: "Matcha Dango", jp: "茶", swBg: "#eaf6ef", swFg: "#3c7559" },
-        { id: "kyoto35", name: "Kyoto 35mm", jp: "写", swBg: "#1e1b29", swFg: "#f2c6a0" },
-        { id: "washi", name: "Mading Washi", jp: "紙", swBg: "#f6f2fb", swFg: "#7b65b8" },
-        { id: "neko", name: "Neko Lucky", jp: "福", swBg: "#fdf2ee", swFg: "#cc5c62" },
-        { id: "furin", name: "Furin Summer", jp: "涼", swBg: "#ebf5fd", swFg: "#3b76ad" },
-        { id: "fuji", name: "Fuji Lavender", jp: "富", swBg: "#f2edfd", swFg: "#6b54b5" },
-        { id: "ichigo", name: "Ichigo Milk", jp: "苺", swBg: "#fdeef2", swFg: "#d14d72" },
-        { id: "galeri", name: "Katalog Galeri", jp: "展", swBg: "#f5f4f7", swFg: "#2a2534" }
+        {
+          id: "sakura_cloud", name: "Sakura Cloud", jp: "桜", swBg: "#fce7f1", swFg: "#ce528a",
+          bg: "#fce7f1", pat: "gingham", patC: "rgba(246,204,225,0.52)", outerStyle: "lace", borderC: "#e288b2",
+          ink: "#401c32", acc: "#ce528a", frameC: "#ffffff", sub: "SAKURA DREAM · TAISHU BUNKA '26",
+          winSeq: ["scallop","ticket","scallop","rounded","scallop","ticket"],
+          icons: [["ink_sakura",6],["ch_ichigo",-8],["ch_cherry",8],["wc_ribbon",-6]],
+          dark: false
+        },
+        {
+          id: "matcha_cafe", name: "Matcha Cafe", jp: "茶", swBg: "#ebf7ed", swFg: "#3e7e5a",
+          bg: "#ebf7ed", pat: "checker", patC: "rgba(204,235,210,0.58)", outerStyle: "dashed", borderC: "#70ae84",
+          ink: "#1c3e2c", acc: "#3e7e5a", frameC: "#fffef8", sub: "MATCHA KISSATEN · TAISHU BUNKA '26",
+          winSeq: ["scallop","rounded","scallop","rounded","scallop","rounded"],
+          icons: [["fd_dango",8],["ch_clover",-8],["fd_taiyaki",7],["ch_frog",-7]],
+          dark: false
+        },
+        {
+          id: "kyoto_35mm", name: "Kyoto 35mm", jp: "写", swBg: "#1a1624", swFg: "#f0b88e", dark: true,
+          bg: "#1a1624", pat: "film", patC: "#0e0b14", outerStyle: "film", borderC: "#f0b88e",
+          ink: "#f8f2fa", acc: "#f0b88e", frameC: "#e8bc90", sub: "KYOTO FILM 400 · TAISHU BUNKA '26",
+          winSeq: ["rounded","rounded","rounded","rounded","rounded","rounded"],
+          icons: [["wc_lantern",5],["wc_torii",-5],["wc_bridge",5],["wc_wagasa",-6]]
+        },
+        {
+          id: "tokyo_mading", name: "Tokyo Mading", jp: "紙", swBg: "#f7f2fc", swFg: "#7c60c6",
+          bg: "#f7f2fc", pat: "grid", patC: "rgba(176,158,224,0.35)", outerStyle: "washi_corners", borderC: "#b29ee8",
+          ink: "#2c2242", acc: "#7c60c6", frameC: "#ffffff", sub: "TOKYO SCRAPBOOK · TAISHU BUNKA '26",
+          winSeq: ["ticket","rounded","ticket","rounded","ticket","rounded"],
+          icons: [["oma_lavender",-7],["ink_ema",6],["oma_pink",-7],["wc_komainu",6]],
+          dark: false
+        },
+        {
+          id: "ukiyoe_mist", name: "Ukiyo-e Mist", jp: "波", swBg: "#ecf5fd", swFg: "#3470ac",
+          bg: "#ecf5fd", pat: "stripes", patC: "rgba(206,228,248,0.55)", outerStyle: "double_jp", borderC: "#689acc",
+          ink: "#18304e", acc: "#3470ac", frameC: "#ffffff", sub: "UKIYO-E EDITION · TAISHU BUNKA '26",
+          winSeq: ["arch","rounded","ticket","rounded","arch","rounded"],
+          icons: [["wc_koi",7],["wc_cloud",-6],["wc_shrine",5],["ink_fan",-7]],
+          dark: false
+        },
+        {
+          id: "neko_shrine", name: "Neko Shrine", jp: "福", swBg: "#fef2ec", swFg: "#d04c54",
+          bg: "#fef2ec", pat: "dots", patC: "rgba(236,156,156,0.48)", outerStyle: "wavy", borderC: "#dc7276",
+          ink: "#461e24", acc: "#d04c54", frameC: "#ffffff", sub: "SHOFUKU SHRINE · TAISHU BUNKA '26",
+          winSeq: ["scallop","ticket","scallop","rounded","scallop","ticket"],
+          icons: [["fd_neko",7],["ink_daruma",-7],["wc_coin",8],["ch_miko_fox",-4]],
+          dark: false
+        },
+        {
+          id: "ramune_sky", name: "Ramune Sky", jp: "涼", swBg: "#e4f4fe", swFg: "#3884ca",
+          bg: "#e4f4fe", pat: "gingham", patC: "rgba(190,226,252,0.55)", outerStyle: "dotted", borderC: "#5ca2e0",
+          ink: "#18385c", acc: "#3884ca", frameC: "#ffffff", sub: "SUMMER RAMUNE · TAISHU BUNKA '26",
+          winSeq: ["arch","ticket","scallop","rounded","arch","ticket"],
+          icons: [["fd_ramune",8],["fd_kingyo",-8],["wc_chozuya",5],["fd_onigiri",-7]],
+          dark: false
+        },
+        {
+          id: "yozora_matsuri", name: "Yozora Gelap", jp: "夜", swBg: "#16142a", swFg: "#f4a6cc", dark: true,
+          bg: "#16142a", pat: "stars", patC: "rgba(244,202,130,0.75)", outerStyle: "star_brackets", borderC: "#f4a6cc",
+          ink: "#faf2fe", acc: "#f4a6cc", frameC: "#f4a6cc", sub: "YOZORA MATSURI · TAISHU BUNKA '26",
+          winSeq: ["arch","scallop","ticket","rounded","arch","scallop"],
+          icons: [["ink_lantern",-6],["wc_bell",8],["wc_shimenawa",-4],["wc_mikoshi",6]]
+        },
+        {
+          id: "omamori_cream", name: "Cream Stamp", jp: "印", swBg: "#fef6e2", swFg: "#d4563a",
+          bg: "#fef6e2", pat: "stripes", patC: "rgba(250,228,176,0.58)", outerStyle: "stamp", borderC: "#da7a5c",
+          ink: "#442618", acc: "#d4563a", frameC: "#ffffff", sub: "OMAMORI STAMP · TAISHU BUNKA '26",
+          winSeq: ["ticket","scallop","ticket","scallop","ticket","scallop"],
+          icons: [["fd_ramen",-6],["ink_sushi",7],["wc_omikuji",-7],["ch_neko",6]],
+          dark: false
+        },
+        {
+          id: "shibuya_neon", name: "Shibuya Pop", jp: "星", swBg: "#1e122e", swFg: "#74e8f6", dark: true,
+          bg: "#1e122e", pat: "grid", patC: "rgba(236,118,194,0.32)", outerStyle: "double_neon", borderC: "#f07cca",
+          ink: "#fcf0ff", acc: "#74e8f6", frameC: "#f07cca", sub: "SHIBUYA PURIKURA · TAISHU BUNKA '26",
+          winSeq: ["scallop","ticket","rounded","scallop","ticket","rounded"],
+          icons: [["ink_kitsune",-6],["ch_bunny",7],["wc_rattle",-8],["oma_love",6]]
+        }
       ];
+
+      // Pre-built realistic organic film grain tile (fast & authentic across Android, iOS & Desktop)
+      const grainTile = (function () {
+        const c = document.createElement("canvas");
+        c.width = 160; c.height = 160;
+        const gctx = c.getContext("2d");
+        const imgData = gctx.createImageData(160, 160);
+        const d = imgData.data;
+        let seed = 84731;
+        for (let i = 0; i < d.length; i += 4) {
+          seed = (seed * 16807) % 2147483647;
+          const v = 90 + (seed % 140);
+          d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+        }
+        gctx.putImageData(imgData, 0, 0);
+        return c;
+      })();
+
+      // Reliable feature detection for CanvasRenderingContext2D.filter (handles older iOS Safari cleanly)
+      const supportsCanvasFilter = (function () {
+        try {
+          const c = document.createElement("canvas");
+          c.width = 2; c.height = 2;
+          const x = c.getContext("2d");
+          if (!("filter" in x)) return false;
+          x.filter = "grayscale(1)";
+          return x.filter === "grayscale(1)";
+        } catch (e) {
+          return false;
+        }
+      })();
+
+      // Reusable temp canvases to keep mobile memory light
+      const photoBuf = document.createElement("canvas");
+      const blurBuf = document.createElement("canvas");
+
+      const stickerImgs = {};
+      let renderDebounce = null;
+      function scheduleRender() {
+        if (!screenResult.classList.contains("active")) return;
+        clearTimeout(renderDebounce);
+        renderDebounce = setTimeout(renderStrip, 50);
+      }
+      STICKER_KEYS.forEach((key) => {
+        const im = new Image();
+        im.onload = () => { stickerImgs[key] = im; scheduleRender(); };
+        im.src = "assets/stickers/" + key + ".png?v=" + ASSET_VER;
+      });
 
       // State
-      const photos = [null, null, null];
+      const photos = [null, null, null, null, null, null];
+      let activeLayout = "strip4";
       let activeFilter = "none";
-      let activeTheme = "sakura";
+      let activeTheme = "sakura_cloud";
       let facingMode = "user";
       let mirrored = true;
       let stream = null;
       let isShooting = false;
       let replaceTarget = null;
+      let previewBlobUrl = null;
 
       // DOM
       const screenCapture = document.getElementById("screenCapture");
@@ -731,7 +593,8 @@
       const countdownLayer = document.getElementById("countdownLayer");
       const countdownNum = document.getElementById("countdownNum");
       const flashLayer = document.getElementById("flashLayer");
-      const slotBtns = Array.from(document.querySelectorAll(".slot-pill"));
+      const slotsBar = document.getElementById("slotsBar");
+      const retakeRow = document.getElementById("retakeRow");
       const btnStartShoot = document.getElementById("btnStartShoot");
       const btnGoPreview = document.getElementById("btnGoPreview");
       const btnEnableCam = document.getElementById("btnEnableCam");
@@ -746,10 +609,14 @@
       const singleSlotInput = document.getElementById("singleSlotInput");
       const workCanvas = document.getElementById("workCanvas");
       const stripPreviewImg = document.getElementById("stripPreviewImg");
+      const layoutRail1 = document.getElementById("layoutRail1");
+      const layoutRail2 = document.getElementById("layoutRail2");
       const filterRail1 = document.getElementById("filterRail1");
       const filterRail2 = document.getElementById("filterRail2");
       const themeRail = document.getElementById("themeRail");
-      const activeFilterName = document.getElementById("activeFilterName");
+      const activeLayoutName1 = document.getElementById("activeLayoutName1");
+      const activeLayoutName2 = document.getElementById("activeLayoutName2");
+      const activeFilterName1 = document.getElementById("activeFilterName1");
       const activeFilterName2 = document.getElementById("activeFilterName2");
       const activeThemeName = document.getElementById("activeThemeName");
       const toastEl = document.getElementById("toast");
@@ -761,10 +628,13 @@
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
       }
 
-      // Theme sync with main site
+      function getLayoutObj() {
+        return LAYOUTS.find((l) => l.id === activeLayout) || LAYOUTS[2];
+      }
+
       const sunSvg = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
       const moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
       function applyUiTheme(t) {
@@ -777,11 +647,46 @@
         if (saved === "dark" || saved === "light") applyUiTheme(saved);
       } catch (e) {}
       themeToggle.addEventListener("click", () => {
-        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        applyUiTheme(next);
+        applyUiTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      // Build filter chips in both screens
+      function buildLayoutRails() {
+        [layoutRail1, layoutRail2].forEach((rail) => {
+          rail.innerHTML = "";
+          LAYOUTS.forEach((l) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "layout-chip" + (l.id === activeLayout ? " active" : "");
+            b.dataset.layout = l.id;
+            b.innerHTML = '<svg viewBox="0 0 24 28">' + l.svg + '</svg><span>' + l.label + '</span>';
+            b.addEventListener("click", () => setLayout(l.id));
+            rail.appendChild(b);
+          });
+        });
+      }
+
+      function setLayout(id) {
+        activeLayout = id;
+        const lObj = getLayoutObj();
+        activeLayoutName1.textContent = lObj.label;
+        activeLayoutName2.textContent = lObj.label;
+        btnStartShoot.textContent = "Jepret " + lObj.count + " Pose";
+        document.querySelectorAll(".layout-chip").forEach((el) => {
+          el.classList.toggle("active", el.dataset.layout === id);
+        });
+        updateSlotsUI();
+        if (screenResult.classList.contains("active")) {
+          const filled = photos.filter(Boolean);
+          if (filled.length > 0) {
+            for (let i = 0; i < lObj.count; i++) {
+              if (!photos[i]) photos[i] = filled[i % filled.length];
+            }
+          }
+          updateRetakeChips();
+          renderStrip();
+        }
+      }
+
       function buildFilterRails() {
         [filterRail1, filterRail2].forEach((rail) => {
           rail.innerHTML = "";
@@ -800,8 +705,8 @@
       function setFilter(id) {
         activeFilter = id;
         const fObj = FILTERS.find((x) => x.id === id) || FILTERS[0];
-        video.style.filter = fObj.css;
-        activeFilterName.textContent = fObj.label;
+        video.style.filter = fObj.videoCss;
+        activeFilterName1.textContent = fObj.label;
         activeFilterName2.textContent = fObj.label;
         document.querySelectorAll(".filter-chip").forEach((el) => {
           el.classList.toggle("active", el.dataset.filter === id);
@@ -809,7 +714,6 @@
         if (screenResult.classList.contains("active")) renderStrip();
       }
 
-      // Build 9 theme cards
       function buildThemeRail() {
         themeRail.innerHTML = "";
         THEMES.forEach((t) => {
@@ -832,17 +736,73 @@
         });
       }
 
-      // Camera helpers
+      function updateSlotsUI() {
+        const count = getLayoutObj().count;
+        slotsBar.innerHTML = "";
+        let nextEmpty = -1;
+        for (let i = 0; i < count; i++) {
+          if (!photos[i] && nextEmpty === -1) nextEmpty = i;
+        }
+        let filledCount = 0;
+        for (let i = 0; i < count; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-pill";
+          if (photos[i]) {
+            filledCount++;
+            btn.classList.add("filled");
+            const im = document.createElement("img");
+            im.src = photos[i].src;
+            btn.appendChild(im);
+          } else if (i === nextEmpty) {
+            btn.classList.add("target");
+          }
+          const badge = document.createElement("span");
+          badge.className = "slot-badge";
+          badge.textContent = "0" + (i + 1);
+          btn.appendChild(badge);
+          btn.addEventListener("click", () => {
+            if (isShooting) return;
+            replaceTarget = i;
+            singleSlotInput.value = "";
+            singleSlotInput.click();
+          });
+          slotsBar.appendChild(btn);
+        }
+        camStatus.textContent = filledCount + " / " + count;
+        btnGoPreview.classList.toggle("show", filledCount >= count);
+      }
+
+      function updateRetakeChips() {
+        const count = getLayoutObj().count;
+        retakeRow.innerHTML = "";
+        for (let i = 0; i < count; i++) {
+          const c = document.createElement("button");
+          c.type = "button";
+          c.className = "retake-chip";
+          c.textContent = "Ganti 0" + (i + 1);
+          c.addEventListener("click", () => {
+            replaceTarget = i;
+            singleSlotInput.value = "";
+            singleSlotInput.click();
+          });
+          retakeRow.appendChild(c);
+        }
+      }
+
       async function startCamera() {
-        stopCamera();
+        if (stream) {
+          stream.getTracks().forEach((tr) => tr.stop());
+          stream = null;
+        }
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           camPlaceholder.classList.remove("hidden");
-          camPlaceholderMsg.textContent = "Browser ini membatasi kamera. Pakai tombol Ambil dari Galeri di bawah ya.";
+          camPlaceholderMsg.textContent = "Kamera dibatasi browser. Pakai tombol Galeri di bawah ya.";
           return false;
         }
         try {
           stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+            video: { facingMode: facingMode, width: { ideal: 1920 }, height: { ideal: 1440 } },
             audio: false
           });
           video.srcObject = stream;
@@ -850,107 +810,55 @@
           camPlaceholder.classList.add("hidden");
           video.classList.toggle("unmirrored", !mirrored);
           return true;
-        } catch (err) {
+        } catch (e) {
           camPlaceholder.classList.remove("hidden");
-          camPlaceholderMsg.textContent = "Izin kamera belum aktif. Klik Aktifkan Kamera atau Ambil dari Galeri.";
+          camPlaceholderMsg.textContent = "Izinkan kamera atau pilih foto dari Galeri.";
           return false;
         }
       }
 
-      function stopCamera() {
-        if (stream) {
-          stream.getTracks().forEach((tr) => tr.stop());
-          stream = null;
-        }
-      }
-
       btnEnableCam.addEventListener("click", () => startCamera());
-
       btnMirror.addEventListener("click", () => {
         mirrored = !mirrored;
         video.classList.toggle("unmirrored", !mirrored);
-        showToast(mirrored ? "Mode cermin aktif" : "Mode cermin mati");
       });
-
       btnFlipCam.addEventListener("click", async () => {
         facingMode = facingMode === "user" ? "environment" : "user";
         mirrored = facingMode === "user";
         await startCamera();
-        showToast(facingMode === "user" ? "Kamera depan" : "Kamera belakang");
-      });
-
-      // Update slot pills UI
-      function updateSlotsUI() {
-        const nextEmpty = photos.findIndex((p) => !p);
-        slotBtns.forEach((btn, i) => {
-          const oldImg = btn.querySelector("img");
-          if (oldImg) oldImg.remove();
-          btn.classList.remove("filled", "target");
-          if (photos[i]) {
-            const im = document.createElement("img");
-            im.src = photos[i].src;
-            btn.appendChild(im);
-            btn.classList.add("filled");
-          } else if (i === nextEmpty) {
-            btn.classList.add("target");
-          }
-        });
-        const filledCount = photos.filter(Boolean).length;
-        camStatus.textContent = filledCount === 3 ? "3 / 3 Pose Siap" : "Terisi " + filledCount + " / 3 Pose";
-        btnGoPreview.classList.toggle("show", filledCount === 3);
-      }
-
-      // Click a slot to replace that single slot via file picker
-      slotBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (isShooting) return;
-          replaceTarget = Number(btn.dataset.slot);
-          singleSlotInput.value = "";
-          singleSlotInput.click();
-        });
-      });
-
-      document.querySelectorAll(".retake-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          replaceTarget = Number(chip.dataset.replace);
-          singleSlotInput.value = "";
-          singleSlotInput.click();
-        });
       });
 
       function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
       async function runCountdown(poseNum) {
-        camStatus.textContent = "Pose 0" + poseNum + " · Siap...";
+        camStatus.textContent = "Pose 0" + poseNum;
         countdownLayer.classList.add("show");
         for (let n = 3; n >= 1; n--) {
           countdownNum.textContent = String(n);
           countdownNum.style.animation = "none";
           void countdownNum.offsetWidth;
           countdownNum.style.animation = "";
-          await wait(850);
+          await wait(800);
         }
         countdownLayer.classList.remove("show");
       }
 
       function captureFrameToImage() {
-        const vw = video.videoWidth || 960;
-        const vh = video.videoHeight || 720;
+        const vw = video.videoWidth || 1280;
+        const vh = video.videoHeight || 960;
         const c = document.createElement("canvas");
-        c.width = vw;
-        c.height = vh;
+        c.width = vw; c.height = vh;
         const cx = c.getContext("2d");
-        if (mirrored) {
-          cx.translate(vw, 0);
-          cx.scale(-1, 1);
-        }
+        cx.imageSmoothingEnabled = true;
+        cx.imageSmoothingQuality = "high";
+        if (mirrored) { cx.translate(vw, 0); cx.scale(-1, 1); }
         cx.drawImage(video, 0, 0, vw, vh);
         flashLayer.classList.add("flash");
-        setTimeout(() => flashLayer.classList.remove("flash"), 140);
+        setTimeout(() => flashLayer.classList.remove("flash"), 130);
         return new Promise((resolve) => {
           const im = new Image();
           im.onload = () => resolve(im);
-          im.src = c.toDataURL("image/jpeg", 0.94);
+          im.src = c.toDataURL("image/jpeg", 0.98);
         });
       }
 
@@ -958,19 +866,17 @@
         if (isShooting) return;
         if (!stream) {
           const ok = await startCamera();
-          if (!ok) {
-            showToast("Kamera tidak tersedia, coba Ambil dari Galeri");
-            return;
-          }
+          if (!ok) { showToast("Kamera belum aktif · pakai Galeri"); return; }
         }
+        const count = getLayoutObj().count;
         isShooting = true;
         btnStartShoot.disabled = true;
         try {
-          for (let i = 0; i < 3; i++) {
+          for (let i = 0; i < count; i++) {
             await runCountdown(i + 1);
             photos[i] = await captureFrameToImage();
             updateSlotsUI();
-            if (i < 2) await wait(450);
+            if (i < count - 1) await wait(400);
           }
           openResultScreen();
         } finally {
@@ -979,7 +885,6 @@
         }
       });
 
-      // Gallery multi-upload (1-3 photos)
       function loadFileAsImage(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -995,31 +900,15 @@
       }
 
       [btnGallery, btnGalleryResult].forEach((b) => {
-        b.addEventListener("click", () => {
-          galleryInput.value = "";
-          galleryInput.click();
-        });
+        b.addEventListener("click", () => { galleryInput.value = ""; galleryInput.click(); });
       });
 
       galleryInput.addEventListener("change", async (e) => {
-        const files = Array.from(e.target.files || []).slice(0, 3);
+        const count = getLayoutObj().count;
+        const files = Array.from(e.target.files || []).slice(0, 6);
         if (!files.length) return;
         const loaded = await Promise.all(files.map(loadFileAsImage));
-        if (loaded.length === 1) {
-          const idx = photos.findIndex((p) => !p);
-          const target = idx === -1 ? 0 : idx;
-          photos[target] = loaded[0];
-          if (photos.filter(Boolean).length < 3) {
-            // Fill remaining slots with same photo only if user wants quick preview? Better: inform user
-            updateSlotsUI();
-            showToast("Pose 0" + (target + 1) + " terisi! Pilih foto lagi atau klik Demo");
-            return;
-          }
-        } else {
-          for (let i = 0; i < 3; i++) {
-            photos[i] = loaded[i] || loaded[loaded.length - 1];
-          }
-        }
+        for (let i = 0; i < count; i++) photos[i] = loaded[i % loaded.length];
         updateSlotsUI();
         openResultScreen();
       });
@@ -1028,79 +917,43 @@
         const file = (e.target.files || [])[0];
         if (!file || replaceTarget === null) return;
         photos[replaceTarget] = await loadFileAsImage(file);
-        const idx = replaceTarget;
         replaceTarget = null;
         updateSlotsUI();
-        showToast("Pose 0" + (idx + 1) + " diperbarui");
-        if (screenResult.classList.contains("active")) {
-          renderStrip();
-        } else if (photos.every(Boolean)) {
-          openResultScreen();
-        }
+        if (screenResult.classList.contains("active")) renderStrip();
       });
 
-      // Built-in aesthetic Japanese demo photos (so user can test all 9 themes immediately)
       function makeDemoImage(idx) {
         const c = document.createElement("canvas");
-        c.width = 960;
-        c.height = 720;
+        c.width = 1200; c.height = 900;
         const ctx = c.getContext("2d");
-        const palettes = [
-          ["#fde7f0", "#f4c8de", "#c45788", "Pose 01 · 縁結び", "Senyum di Stan Pameran"],
-          ["#e7f4fc", "#c5e2f8", "#3b76ad", "Pose 02 · 開運", "Tunjukkan Omamori Favorit"],
-          ["#eff7f1", "#ccead7", "#3c7559", "Pose 03 · 笑顔", "Kenangan Taishu Bunka"]
+        const pals = [
+          ["#fde7f0", "#f4c8de", "#c45788", "01 · 縁結び"],
+          ["#e7f4fc", "#c5e2f8", "#3b76ad", "02 · 開運"],
+          ["#eff7f1", "#ccead7", "#3c7559", "03 · 招福"],
+          ["#f3effe", "#dcd2fa", "#6b54b5", "04 · 笑顔"],
+          ["#fef3e6", "#fadcb8", "#d46a3a", "05 · 御守"],
+          ["#fdeef4", "#f8c8db", "#d14d72", "06 · 記念"]
         ];
-        const [bg1, bg2, acc, label, sub] = palettes[idx];
-        const g = ctx.createLinearGradient(0, 0, 960, 720);
-        g.addColorStop(0, bg1);
-        g.addColorStop(1, bg2);
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 960, 720);
-
-        // Soft decorative circles
-        ctx.fillStyle = "rgba(255,255,255,0.45)";
-        ctx.beginPath(); ctx.arc(170, 140, 110, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(820, 580, 140, 0, Math.PI * 2); ctx.fill();
-
-        // Cute omamori silhouette in center
-        ctx.save();
-        ctx.translate(480, 325);
-        ctx.fillStyle = "#ffffff";
-        ctx.strokeStyle = acc;
-        ctx.lineWidth = 6;
+        const [bg1, bg2, acc, label] = pals[idx % pals.length];
+        const g = ctx.createLinearGradient(0, 0, 1200, 900);
+        g.addColorStop(0, bg1); g.addColorStop(1, bg2);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 1200, 900);
+        ctx.fillStyle = "rgba(255,255,255,0.48)";
+        ctx.beginPath(); ctx.arc(210, 185, 130, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(1010, 720, 170, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.strokeStyle = acc; ctx.lineWidth = 8;
         ctx.beginPath();
-        ctx.moveTo(-62, -96); ctx.lineTo(62, -96);
-        ctx.lineTo(86, -54); ctx.lineTo(86, 98);
-        ctx.quadraticCurveTo(86, 114, 70, 114);
-        ctx.lineTo(-70, 114);
-        ctx.quadraticCurveTo(-86, 114, -86, 98);
-        ctx.lineTo(-86, -54);
-        ctx.closePath();
+        ctx.moveTo(525, 280); ctx.lineTo(675, 280); ctx.lineTo(704, 330); ctx.lineTo(704, 520);
+        ctx.quadraticCurveTo(704, 542, 682, 542); ctx.lineTo(518, 542);
+        ctx.quadraticCurveTo(496, 542, 496, 520); ctx.lineTo(496, 330); ctx.closePath();
         ctx.fill(); ctx.stroke();
-
-        // Knot
-        ctx.beginPath(); ctx.arc(-18, -68, 12, 0, Math.PI * 2); ctx.stroke();
-        ctx.beginPath(); ctx.arc(18, -68, 12, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = acc;
-        ctx.beginPath(); ctx.arc(0, -68, 8, 0, Math.PI * 2); ctx.fill();
-
-        // Label inside charm
-        ctx.fillStyle = acc;
-        ctx.font = '700 42px "Shippori Mincho", serif';
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        const kanjis = ["守", "福", "縁"];
-        ctx.fillText(kanjis[idx], 0, 26);
-        ctx.restore();
-
+        ctx.font = '700 74px "Shippori Mincho", serif';
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(["守", "福", "縁", "安", "運", "桜"][idx % 6], 600, 434);
         ctx.fillStyle = "#251f2f";
-        ctx.font = '700 32px "Shippori Mincho", serif';
-        ctx.textAlign = "center";
-        ctx.fillText(label, 480, 520);
-        ctx.fillStyle = "#5f556b";
-        ctx.font = '500 22px "Noto Sans JP", sans-serif';
-        ctx.fillText(sub, 480, 562);
-
+        ctx.font = '700 42px "Shippori Mincho", serif';
+        ctx.fillText(label, 600, 650);
         return new Promise((resolve) => {
           const im = new Image();
           im.onload = () => resolve(im);
@@ -1109,14 +962,13 @@
       }
 
       btnDemoPhotos.addEventListener("click", async () => {
-        for (let i = 0; i < 3; i++) photos[i] = await makeDemoImage(i);
+        for (let i = 0; i < 6; i++) photos[i] = await makeDemoImage(i);
         updateSlotsUI();
         openResultScreen();
-        showToast("Foto demo siap dicoba di 9 tema!");
+        showToast("Demo aktif · geser Bentuk, Tema & Filter");
       });
 
       btnGoPreview.addEventListener("click", () => openResultScreen());
-
       btnRetakeAll.addEventListener("click", () => {
         screenResult.classList.remove("active");
         screenCapture.classList.add("active");
@@ -1126,17 +978,17 @@
       function openResultScreen() {
         screenCapture.classList.remove("active");
         screenResult.classList.add("active");
+        updateRetakeChips();
         renderStrip();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       // =====================================================================
-      // HD 1200 x 3200 CANVAS RENDERER + 9 PINTEREST-STYLE JAPANESE THEMES
+      // CROSS-BROWSER HIGH-RES CANVAS RENDERER + 10 REAL FILTERS (ANDROID/IOS/DESKTOP)
       // =====================================================================
       function roundRectPath(ctx, x, y, w, h, r) {
         ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.lineTo(x + w - r, y);
+        ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
         ctx.quadraticCurveTo(x + w, y, x + w, y + r);
         ctx.lineTo(x + w, y + h - r);
         ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
@@ -1147,580 +999,606 @@
         ctx.closePath();
       }
 
-      function archRectPath(ctx, x, y, w, h, rBottom) {
-        const rad = w / 2;
+      function buildWindowPath(ctx, x, y, w, h, kind) {
+        if (kind === "ticket") {
+          const nr = Math.min(w, h) * 0.098;
+          ctx.beginPath();
+          ctx.moveTo(x + nr, y); ctx.lineTo(x + w - nr, y);
+          ctx.arc(x + w, y, nr, Math.PI, Math.PI / 2, true);
+          ctx.lineTo(x + w, y + h - nr);
+          ctx.arc(x + w, y + h, nr, -Math.PI / 2, Math.PI, true);
+          ctx.lineTo(x + nr, y + h);
+          ctx.arc(x, y + h, nr, 0, -Math.PI / 2, true);
+          ctx.lineTo(x, y + nr);
+          ctx.arc(x, y, nr, Math.PI / 2, 0, true);
+          ctx.closePath();
+        } else if (kind === "arch") {
+          const r = Math.min(w / 2, h * 0.43);
+          const rb = 36;
+          ctx.beginPath();
+          ctx.arc(x + w / 2, y + r, r, Math.PI, 0, false);
+          ctx.lineTo(x + w, y + h - rb);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - rb, y + h);
+          ctx.lineTo(x + rb, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - rb);
+          ctx.closePath();
+        } else if (kind === "scallop") {
+          const pad = Math.min(w, h) * 0.046;
+          const ix = x + pad, iy = y + pad, iw = w - pad * 2, ih = h - pad * 2;
+          const nx = 7, ny = 5;
+          const sx = iw / nx, sy = ih / ny;
+          ctx.beginPath();
+          ctx.moveTo(ix, iy);
+          for (let i = 0; i < nx; i++) ctx.quadraticCurveTo(ix + i * sx + sx * 0.5, iy - pad * 1.50, ix + (i + 1) * sx, iy);
+          for (let j = 0; j < ny; j++) ctx.quadraticCurveTo(ix + iw + pad * 1.50, iy + j * sy + sy * 0.5, ix + iw, iy + (j + 1) * sy);
+          for (let i = nx - 1; i >= 0; i--) ctx.quadraticCurveTo(ix + i * sx + sx * 0.5, iy + ih + pad * 1.50, ix + i * sx, iy + ih);
+          for (let j = ny - 1; j >= 0; j--) ctx.quadraticCurveTo(ix - pad * 1.50, iy + j * sy + sy * 0.5, ix, iy + j * sy);
+          ctx.closePath();
+        } else {
+          roundRectPath(ctx, x, y, w, h, 38);
+        }
+      }
+
+      function drawSparkle(ctx, cx, cy, r, col) {
+        ctx.save(); ctx.fillStyle = col;
         ctx.beginPath();
-        ctx.arc(x + rad, y + rad, rad, Math.PI, 0, false);
-        ctx.lineTo(x + w, y + h - rBottom);
-        ctx.quadraticCurveTo(x + w, y + h, x + w - rBottom, y + h);
-        ctx.lineTo(x + rBottom, y + h);
-        ctx.quadraticCurveTo(x, y + h, x, y + h - rBottom);
-        ctx.closePath();
+        ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r * 0.26, cy - r * 0.26);
+        ctx.lineTo(cx + r, cy); ctx.lineTo(cx + r * 0.26, cy + r * 0.26);
+        ctx.lineTo(cx, cy + r); ctx.lineTo(cx - r * 0.26, cy + r * 0.26);
+        ctx.lineTo(cx - r, cy); ctx.lineTo(cx - r * 0.26, cy - r * 0.26);
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+
+      function drawOuterBorder(ctx, style, W, H, col, bgCol) {
+        ctx.save();
+        if (style === "lace") {
+          const r = 19, step = 38;
+          const drawDot = (cx, cy) => {
+            ctx.fillStyle = "rgba(255,255,255,0.96)";
+            ctx.strokeStyle = col; ctx.lineWidth = 4.5;
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          };
+          for (let x = 28; x <= W - 28; x += step) { drawDot(x, 28); drawDot(x, H - 28); }
+          for (let y = 28; y <= H - 28; y += step) { drawDot(28, y); drawDot(W - 28, y); }
+          ctx.strokeStyle = col; ctx.lineWidth = 5;
+          roundRectPath(ctx, 28, 28, W - 56, H - 56, 34); ctx.stroke();
+        } else if (style === "dashed") {
+          const m = 30;
+          ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.lineCap = "round";
+          ctx.setLineDash([28, 22]);
+          roundRectPath(ctx, m, m, W - m * 2, H - m * 2, 38); ctx.stroke();
+          ctx.setLineDash([]);
+        } else if (style === "film") {
+          ctx.strokeStyle = col; ctx.globalAlpha = 0.55; ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(80, 42); ctx.lineTo(80, H - 42);
+          ctx.moveTo(W - 80, 42); ctx.lineTo(W - 80, H - 42);
+          ctx.stroke();
+          ctx.globalAlpha = 0.72; ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(80, 42); ctx.lineTo(W - 80, 42);
+          ctx.moveTo(80, H - 42); ctx.lineTo(W - 80, H - 42);
+          ctx.stroke();
+        } else if (style === "washi_corners") {
+          const tapes = [
+            [66, 66, -45, "rgba(198,178,242,0.84)"],
+            [W - 66, 66, 45, "rgba(244,186,216,0.84)"],
+            [66, H - 66, 45, "rgba(180,224,246,0.84)"],
+            [W - 66, H - 66, -45, "rgba(198,178,242,0.84)"]
+          ];
+          tapes.forEach(([tx, ty, deg, tcol]) => {
+            ctx.save();
+            ctx.translate(tx, ty); ctx.rotate((deg * Math.PI) / 180);
+            ctx.fillStyle = tcol;
+            ctx.fillRect(-130, -32, 260, 64);
+            ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 9;
+            for (let sx = -120; sx < 130; sx += 36) {
+              ctx.beginPath(); ctx.moveTo(sx, -32); ctx.lineTo(sx + 28, 32); ctx.stroke();
+            }
+            ctx.restore();
+          });
+        } else if (style === "double_jp") {
+          ctx.strokeStyle = col; ctx.lineWidth = 7;
+          ctx.strokeRect(20, 20, W - 40, H - 40);
+          ctx.globalAlpha = 0.72; ctx.lineWidth = 3.5;
+          ctx.strokeRect(40, 40, W - 80, H - 80);
+          ctx.globalAlpha = 1;
+          const sz = 34;
+          [[20, 20], [W - 20 - sz, 20], [20, H - 20 - sz], [W - 20 - sz, H - 20 - sz]].forEach(([cx, cy]) => {
+            ctx.fillStyle = bgCol; ctx.fillRect(cx, cy, sz, sz);
+            ctx.lineWidth = 5; ctx.strokeRect(cx, cy, sz, sz);
+          });
+        } else if (style === "wavy") {
+          const m = 30, amp = 9, freq = 0.088;
+          ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.lineJoin = "round";
+          const drawEdge = (pts) => {
+            ctx.beginPath();
+            pts.forEach(([px, py], i) => (i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
+            ctx.stroke();
+          };
+          const top = [], bot = [], lft = [], rgt = [];
+          for (let x = m; x <= W - m; x += 6) {
+            top.push([x, m + amp * Math.sin(x * freq)]);
+            bot.push([x, H - m + amp * Math.sin(x * freq)]);
+          }
+          for (let y = m; y <= H - m; y += 6) {
+            lft.push([m + amp * Math.sin(y * freq), y]);
+            rgt.push([W - m + amp * Math.sin(y * freq), y]);
+          }
+          drawEdge(top); drawEdge(bot); drawEdge(lft); drawEdge(rgt);
+        } else if (style === "dotted") {
+          const m = 30, step = 36, r = 7.5;
+          ctx.fillStyle = col;
+          for (let x = m; x <= W - m; x += step) {
+            ctx.beginPath(); ctx.arc(x, m, r, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(x, H - m, r, 0, Math.PI * 2); ctx.fill();
+          }
+          for (let y = m + step; y < H - m; y += step) {
+            ctx.beginPath(); ctx.arc(m, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(W - m, y, r, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (style === "star_brackets") {
+          const m = 32;
+          ctx.strokeStyle = col; ctx.globalAlpha = 0.68; ctx.lineWidth = 5;
+          roundRectPath(ctx, m, m, W - m * 2, H - m * 2, 42); ctx.stroke();
+          ctx.globalAlpha = 1;
+          [[m + 10, m + 10], [W - m - 10, m + 10], [m + 10, H - m - 10], [W - m - 10, H - m - 10]].forEach(([cx, cy]) => {
+            ctx.fillStyle = bgCol;
+            ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fill();
+            drawSparkle(ctx, cx, cy, 24, "#fae09e");
+          });
+        } else if (style === "stamp") {
+          ctx.strokeStyle = col; ctx.globalAlpha = 0.72; ctx.lineWidth = 30;
+          ctx.strokeRect(0, 0, W, H);
+          ctx.globalAlpha = 1; ctx.fillStyle = "#ffffff";
+          const r = 17, step = 54;
+          for (let x = 36; x < W - 20; x += step) {
+            ctx.beginPath(); ctx.arc(x, 0, r, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(x, H, r, 0, Math.PI * 2); ctx.fill();
+          }
+          for (let y = 36; y < H - 20; y += step) {
+            ctx.beginPath(); ctx.arc(0, y, r, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(W, y, r, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.strokeStyle = col; ctx.lineWidth = 5;
+          ctx.strokeRect(30, 30, W - 60, H - 60);
+        } else if (style === "double_neon") {
+          ctx.strokeStyle = col; ctx.lineWidth = 7;
+          roundRectPath(ctx, 20, 20, W - 40, H - 40, 48); ctx.stroke();
+          ctx.strokeStyle = "rgba(116,232,246,0.72)"; ctx.lineWidth = 5;
+          roundRectPath(ctx, 40, 40, W - 80, H - 80, 34); ctx.stroke();
+          const L = 66;
+          ctx.strokeStyle = "#74e8f6"; ctx.lineWidth = 10; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(16, 16 + L); ctx.lineTo(16, 16); ctx.lineTo(16 + L, 16);
+          ctx.moveTo(W - 16 - L, 16); ctx.lineTo(W - 16, 16); ctx.lineTo(W - 16, 16 + L);
+          ctx.moveTo(16, H - 16 - L); ctx.lineTo(16, H - 16); ctx.lineTo(16 + L, H - 16);
+          ctx.moveTo(W - 16 - L, H - 16); ctx.lineTo(W - 16, H - 16); ctx.lineTo(W - 16, H - 16 - L);
+          ctx.stroke();
+        }
+        ctx.restore();
       }
 
       function drawImageCover(ctx, img, x, y, w, h) {
         if (!img) return;
         const iw = img.naturalWidth || img.width;
         const ih = img.naturalHeight || img.height;
-        const scale = Math.max(w / iw, h / ih);
-        const sw = w / scale;
-        const sh = h / scale;
-        const sx = (iw - sw) / 2;
-        const sy = (ih - sh) / 2;
-        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        const sc = Math.max(w / iw, h / ih);
+        const sw = w / sc, sh = h / sc;
+        ctx.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h);
       }
 
-      function drawPaperGrain(ctx, W, H, alpha, dark) {
-        ctx.save();
-        ctx.fillStyle = dark ? "rgba(255,255,255," + alpha + ")" : "rgba(60,40,65," + alpha + ")";
-        let seed = 1337;
-        for (let i = 0; i < 1400; i++) {
-          seed = (seed * 16807) % 2147483647;
-          const x = (seed % W);
-          seed = (seed * 16807) % 2147483647;
-          const y = (seed % H);
-          ctx.fillRect(x, y, 2, 2);
-        }
-        ctx.restore();
-      }
-
-      // Vector Stickers (handcrafted 2D canvas, zero emoji)
-      function drawSakuraFlower(ctx, x, y, r, color, rot) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rot || 0);
-        ctx.fillStyle = color;
-        for (let i = 0; i < 5; i++) {
-          ctx.save();
-          ctx.rotate((Math.PI * 2 * i) / 5);
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.bezierCurveTo(-r * 0.45, -r * 0.45, -r * 0.38, -r * 1.05, -r * 0.08, -r * 0.92);
-          ctx.lineTo(0, -r * 0.78);
-          ctx.lineTo(r * 0.08, -r * 0.92);
-          ctx.bezierCurveTo(r * 0.38, -r * 1.05, r * 0.45, -r * 0.45, 0, 0);
-          ctx.fill();
-          ctx.restore();
-        }
-        ctx.fillStyle = "#fff6d6";
-        ctx.beginPath(); ctx.arc(0, 0, r * 0.17, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      }
-
-      function drawOmamoriSticker(ctx, x, y, scale, bodyCol, cordCol, kanji) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(scale, scale);
-        ctx.strokeStyle = cordCol;
-        ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.moveTo(0, -56); ctx.lineTo(0, -82); ctx.stroke();
-        ctx.fillStyle = bodyCol;
-        ctx.beginPath();
-        ctx.moveTo(-34, -54); ctx.lineTo(34, -54);
-        ctx.lineTo(46, -28); ctx.lineTo(46, 54);
-        ctx.quadraticCurveTo(46, 64, 36, 64);
-        ctx.lineTo(-36, 64);
-        ctx.quadraticCurveTo(-46, 64, -46, 54);
-        ctx.lineTo(-46, -28);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.85)";
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        ctx.fillStyle = "#ffffff";
-        roundRectPath(ctx, -20, -16, 40, 62, 6);
-        ctx.fill();
-        ctx.strokeStyle = cordCol;
-        ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(-11, -35, 7, 0, Math.PI * 2); ctx.stroke();
-        ctx.beginPath(); ctx.arc(11, -35, 7, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = cordCol;
-        ctx.beginPath(); ctx.arc(0, -35, 5, 0, Math.PI * 2); ctx.fill();
-        ctx.font = '700 24px "Shippori Mincho", serif';
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(kanji || "守", 0, 16);
-        ctx.restore();
-      }
-
-      function drawDangoSticker(ctx, x, y, scale, rot) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rot || -0.35);
-        ctx.scale(scale, scale);
-        ctx.strokeStyle = "#b38b67";
-        ctx.lineWidth = 7;
-        ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(0, -70); ctx.lineTo(0, 74); ctx.stroke();
-        const cols = ["#f7c2d6", "#fffaf2", "#a5d4ad"];
-        [-42, -6, 30].forEach((dy, i) => {
-          ctx.fillStyle = cols[i];
-          ctx.beginPath(); ctx.arc(0, dy, 21, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "rgba(255,255,255,0.45)";
-          ctx.beginPath(); ctx.arc(-6, dy - 6, 5, 0, Math.PI * 2); ctx.fill();
-        });
-        ctx.restore();
-      }
-
-      function drawMatchaCup(ctx, x, y, scale) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(scale, scale);
-        ctx.fillStyle = "#ffffff";
-        ctx.strokeStyle = "#4d7c63";
-        ctx.lineWidth = 4;
-        roundRectPath(ctx, -38, -28, 76, 62, 16);
-        ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#8bc29e";
-        ctx.beginPath(); ctx.ellipse(0, -24, 32, 9, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#8bc29e";
-        ctx.lineWidth = 3;
-        [-14, 0, 14].forEach((sx) => {
-          ctx.beginPath();
-          ctx.moveTo(sx, -40);
-          ctx.quadraticCurveTo(sx + 6, -50, sx - 2, -60);
-          ctx.stroke();
-        });
-        ctx.restore();
-      }
-
-      function drawNekoSticker(ctx, x, y, scale) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(scale, scale);
-        ctx.fillStyle = "#ffffff";
-        ctx.strokeStyle = "#cc5c62";
-        ctx.lineWidth = 4;
-        // Ears
-        ctx.beginPath(); ctx.moveTo(-34, -18); ctx.lineTo(-42, -52); ctx.lineTo(-12, -36); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(34, -18); ctx.lineTo(42, -52); ctx.lineTo(12, -36); ctx.closePath(); ctx.fill(); ctx.stroke();
-        // Face
-        ctx.beginPath(); ctx.ellipse(0, 0, 44, 38, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Inner ears
-        ctx.fillStyle = "#f9c5cf";
-        ctx.beginPath(); ctx.moveTo(-30, -22); ctx.lineTo(-34, -42); ctx.lineTo(-16, -32); ctx.closePath(); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(30, -22); ctx.lineTo(34, -42); ctx.lineTo(16, -32); ctx.closePath(); ctx.fill();
-        // Eyes
-        ctx.strokeStyle = "#2b2230";
-        ctx.lineWidth = 3.5;
-        ctx.beginPath(); ctx.arc(-15, -4, 7, Math.PI, 0); ctx.stroke();
-        ctx.beginPath(); ctx.arc(15, -4, 7, Math.PI, 0); ctx.stroke();
-        // Blush
-        ctx.fillStyle = "rgba(242,148,172,0.5)";
-        ctx.beginPath(); ctx.ellipse(-26, 8, 7, 4, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(26, 8, 7, 4, 0, 0, Math.PI * 2); ctx.fill();
-        // Collar & bell
-        ctx.strokeStyle = "#cc5c62";
-        ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.moveTo(-26, 34); ctx.lineTo(26, 34); ctx.stroke();
-        ctx.fillStyle = "#f5cb69";
-        ctx.beginPath(); ctx.arc(0, 40, 10, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      }
-
-      function drawFurinSticker(ctx, x, y, scale) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(scale, scale);
-        ctx.fillStyle = "rgba(182, 224, 252, 0.72)";
-        ctx.strokeStyle = "#3b76ad";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(0, -10, 36, Math.PI, 0);
-        ctx.lineTo(36, 12);
-        ctx.quadraticCurveTo(0, 22, -36, 12);
-        ctx.closePath();
-        ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = "#3b76ad";
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(0, 16); ctx.lineTo(0, 44); ctx.stroke();
-        ctx.fillStyle = "#fcebf3";
-        ctx.strokeStyle = "#c45788";
-        ctx.lineWidth = 3;
-        roundRectPath(ctx, -14, 42, 28, 62, 5);
-        ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#c45788";
-        ctx.font = '700 18px "Shippori Mincho", serif';
-        ctx.textAlign = "center";
-        ctx.fillText("涼", 0, 78);
-        ctx.restore();
-      }
-
-      function drawFujiSticker(ctx, x, y, scale) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(scale, scale);
-        ctx.fillStyle = "#8a78cf";
-        ctx.beginPath();
-        ctx.moveTo(-70, 36);
-        ctx.quadraticCurveTo(-28, 6, -18, -32);
-        ctx.lineTo(18, -32);
-        ctx.quadraticCurveTo(28, 6, 70, 36);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.moveTo(-18, -32);
-        ctx.lineTo(18, -32);
-        ctx.lineTo(28, -4);
-        ctx.lineTo(14, -12);
-        ctx.lineTo(0, -2);
-        ctx.lineTo(-14, -12);
-        ctx.lineTo(-28, -4);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function drawStrawberry(ctx, x, y, scale, rot) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rot || 0);
-        ctx.scale(scale, scale);
-        ctx.fillStyle = "#e65c7b";
-        ctx.beginPath();
-        ctx.moveTo(0, 34);
-        ctx.bezierCurveTo(-34, 16, -34, -26, 0, -22);
-        ctx.bezierCurveTo(34, -26, 34, 16, 0, 34);
-        ctx.fill();
-        ctx.fillStyle = "#77b887";
-        ctx.beginPath();
-        ctx.moveTo(-18, -22); ctx.lineTo(0, -10); ctx.lineTo(18, -22);
-        ctx.lineTo(8, -30); ctx.lineTo(0, -24); ctx.lineTo(-8, -30);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = "#fff5d9";
-        [[-10,-4],[10,-4],[0,6],[-8,14],[8,14]].forEach(([sx, sy]) => {
-          ctx.beginPath(); ctx.arc(sx, sy, 2.3, 0, Math.PI * 2); ctx.fill();
-        });
-        ctx.restore();
-      }
-
-      function drawWashiTape(ctx, x, y, w, h, color, pattern, rot) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rot || 0);
-        ctx.globalAlpha = 0.86;
-        ctx.fillStyle = color;
-        ctx.fillRect(-w / 2, -h / 2, w, h);
-        ctx.strokeStyle = "rgba(255,255,255,0.65)";
-        ctx.fillStyle = "rgba(255,255,255,0.65)";
-        if (pattern === "stripe") {
-          ctx.lineWidth = 8;
-          for (let sx = -w; sx < w; sx += 26) {
-            ctx.beginPath(); ctx.moveTo(sx, -h / 2); ctx.lineTo(sx + h, h / 2); ctx.stroke();
-          }
-        } else if (pattern === "dots") {
-          for (let dx = -w / 2 + 18; dx < w / 2 - 10; dx += 26) {
-            for (let dy = -h / 2 + 16; dy < h / 2 - 8; dy += 24) {
-              ctx.beginPath(); ctx.arc(dx, dy, 4.5, 0, Math.PI * 2); ctx.fill();
+      // Fallback pixel grading for browsers without ctx.filter (e.g., older iOS Safari)
+      function applyPixelFallback(pctx, w, h, px) {
+        if (!px || (px.b === 1 && px.c === 1 && px.s === 1 && !px.gray && !px.sep)) return;
+        const imgData = pctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+        const b = px.b, c = px.c, s = px.s, gray = px.gray, sep = px.sep;
+        for (let i = 0; i < d.length; i += 4) {
+          let r = d[i], g = d[i + 1], bl = d[i + 2];
+          if (gray) {
+            const lum = 0.299 * r + 0.587 * g + 0.114 * bl;
+            r = g = bl = lum;
+          } else {
+            if (s !== 1) {
+              const lum = 0.299 * r + 0.587 * g + 0.114 * bl;
+              r = lum + (r - lum) * s;
+              g = lum + (g - lum) * s;
+              bl = lum + (bl - lum) * s;
+            }
+            if (sep > 0) {
+              const sr = r * 0.393 + g * 0.769 + bl * 0.189;
+              const sg = r * 0.349 + g * 0.686 + bl * 0.168;
+              const sb = r * 0.272 + g * 0.534 + bl * 0.131;
+              r = r * (1 - sep) + sr * sep;
+              g = g * (1 - sep) + sg * sep;
+              bl = bl * (1 - sep) + sb * sep;
             }
           }
-        } else {
-          ctx.lineWidth = 3;
-          for (let gx = -w / 2 + 18; gx < w / 2; gx += 22) {
-            ctx.beginPath(); ctx.moveTo(gx, -h / 2); ctx.lineTo(gx, h / 2); ctx.stroke();
-          }
-          ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.lineTo(w / 2, 0); ctx.stroke();
+          r = ((r * b - 128) * c) + 128;
+          g = ((g * b - 128) * c) + 128;
+          bl = ((bl * b - 128) * c) + 128;
+          d[i] = r < 0 ? 0 : (r > 255 ? 255 : r);
+          d[i + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
+          d[i + 2] = bl < 0 ? 0 : (bl > 255 ? 255 : bl);
         }
-        ctx.restore();
+        pctx.putImageData(imgData, 0, 0);
       }
 
-      function drawHanko(ctx, x, y, size, color, text) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(-0.07);
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 5;
-        roundRectPath(ctx, -size / 2, -size / 2, size, size, 12);
-        ctx.stroke();
-        ctx.fillStyle = color;
-        ctx.font = '700 ' + Math.round(size * 0.48) + 'px "Shippori Mincho", serif';
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(text, 0, 2);
-        ctx.restore();
+      // Draws photo at full resolution with genuine color grade, soft-focus blur/bloom, film grain & vignette
+      function drawFilteredPhoto(ctx, img, x, y, w, h, fObj, scale) {
+        if (!img) return;
+        const pw = Math.max(1, Math.round(w * scale));
+        const ph = Math.max(1, Math.round(h * scale));
+        photoBuf.width = pw;
+        photoBuf.height = ph;
+        const pctx = photoBuf.getContext("2d");
+        pctx.imageSmoothingEnabled = true;
+        pctx.imageSmoothingQuality = "high";
+
+        if (supportsCanvasFilter) {
+          pctx.filter = fObj.canvasCss || "none";
+          drawImageCover(pctx, img, 0, 0, pw, ph);
+          pctx.filter = "none";
+        } else {
+          drawImageCover(pctx, img, 0, 0, pw, ph);
+          applyPixelFallback(pctx, pw, ph, fObj.px);
+        }
+
+        // Real dreamy soft-focus blur & halation bloom (works 100% on Android, iOS & Desktop!)
+        if (fObj.blurSoft > 0 || fObj.bloom > 0) {
+          const bw = Math.max(16, Math.round(pw * 0.16));
+          const bh = Math.max(16, Math.round(ph * 0.16));
+          blurBuf.width = bw;
+          blurBuf.height = bh;
+          const bctx = blurBuf.getContext("2d");
+          bctx.imageSmoothingEnabled = true;
+          bctx.imageSmoothingQuality = "high";
+          bctx.drawImage(photoBuf, 0, 0, bw, bh);
+
+          if (fObj.blurSoft > 0) {
+            pctx.save();
+            pctx.globalAlpha = fObj.blurSoft;
+            pctx.drawImage(blurBuf, 0, 0, pw, ph);
+            pctx.restore();
+          }
+          if (fObj.bloom > 0) {
+            pctx.save();
+            pctx.globalCompositeOperation = "screen";
+            pctx.globalAlpha = fObj.bloom;
+            pctx.drawImage(blurBuf, 0, 0, pw, ph);
+            pctx.restore();
+          }
+        }
+
+        // Color tint wash
+        if (fObj.tint) {
+          pctx.fillStyle = fObj.tint;
+          pctx.fillRect(0, 0, pw, ph);
+        }
+
+        // Organic 35mm film grain via tiled noise overlay
+        if (fObj.grain > 0) {
+          pctx.save();
+          pctx.globalCompositeOperation = "overlay";
+          pctx.globalAlpha = fObj.grain;
+          const pat = pctx.createPattern(grainTile, "repeat");
+          if (pat) {
+            pctx.fillStyle = pat;
+            pctx.fillRect(0, 0, pw, ph);
+          }
+          pctx.restore();
+        }
+
+        // Soft film vignette
+        if (fObj.vig > 0) {
+          const g = pctx.createRadialGradient(pw / 2, ph / 2, Math.min(pw, ph) * 0.28, pw / 2, ph / 2, Math.max(pw, ph) * 0.74);
+          g.addColorStop(0, "rgba(0,0,0,0)");
+          g.addColorStop(1, "rgba(18,12,24," + fObj.vig + ")");
+          pctx.fillStyle = g;
+          pctx.fillRect(0, 0, pw, ph);
+        }
+
+        ctx.drawImage(photoBuf, 0, 0, pw, ph, x, y, w, h);
       }
 
       function drawQrCode(ctx, x, y, boxSize, fgColor, bgColor) {
         const N = QR_MATRIX.length;
         const quiet = 3;
-        const totalMods = N + quiet * 2;
-        const mod = boxSize / totalMods;
+        const mod = boxSize / (N + quiet * 2);
         ctx.save();
         ctx.fillStyle = bgColor || "#ffffff";
-        roundRectPath(ctx, x, y, boxSize, boxSize, 16);
+        roundRectPath(ctx, x, y, boxSize, boxSize, 22);
         ctx.fill();
-        ctx.fillStyle = fgColor || "#1f1b28";
+        ctx.fillStyle = fgColor || "#1a1624";
         for (let r = 0; r < N; r++) {
           const row = QR_MATRIX[r];
           for (let c = 0; c < N; c++) {
             if (row[c] === "1") {
-              ctx.fillRect(
-                x + (c + quiet) * mod,
-                y + (r + quiet) * mod,
-                Math.ceil(mod),
-                Math.ceil(mod)
-              );
+              ctx.fillRect(x + (c + quiet) * mod, y + (r + quiet) * mod, Math.ceil(mod), Math.ceil(mod));
             }
           }
         }
+        ctx.restore();
+      }
+
+      function drawStickerInLane(ctx, key, cx, cy, maxW, maxH, deg) {
+        const im = stickerImgs[key];
+        if (!im) return;
+        const iw = im.naturalWidth || im.width;
+        const ih = im.naturalHeight || im.height;
+        const rad = Math.abs((deg * Math.PI) / 180);
+        const rotW = iw * Math.cos(rad) + ih * Math.sin(rad);
+        const rotH = iw * Math.sin(rad) + ih * Math.cos(rad);
+        const sc = Math.min(maxW / rotW, maxH / rotH);
+        const nw = iw * sc, nh = ih * sc;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((deg * Math.PI) / 180);
+        ctx.shadowColor = "rgba(32, 18, 38, 0.20)";
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 5;
+        ctx.drawImage(im, -nw / 2, -nh / 2, nw, nh);
         ctx.restore();
       }
 
       function renderStrip() {
+        const lObj = getLayoutObj();
+        const cfg = THEMES.find((t) => t.id === activeTheme) || THEMES[0];
+        const fObj = FILTERS.find((f) => f.id === activeFilter) || FILTERS[0];
+        const W = lObj.w;
+        const H = lObj.h;
+        const S = lObj.outScale || 1.25;
+
+        workCanvas.width = Math.round(W * S);
+        workCanvas.height = Math.round(H * S);
         const ctx = workCanvas.getContext("2d");
-        const W = 1200;
-        const H = 3200;
-        const fObj = FILTERS.find((x) => x.id === activeFilter) || FILTERS[0];
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
 
-        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        ctx.scale(S, S);
 
-        // Theme configuration
-        const cfgMap = {
-          sakura:  { bg: "#fceef5", ink: "#312233", muted: "#8c637d", acc: "#c45788", hanko: "御守", sub: "SAKURA PURIKURA · PAMERAN TAISHU BUNKA", qrFg: "#312233", qrBg: "#ffffff" },
-          matcha:  { bg: "#eef7f0", ink: "#1e3a2d", muted: "#587a68", acc: "#3f7d5f", hanko: "和敬", sub: "MATCHA DANGO · PAMERAN TAISHU BUNKA", qrFg: "#1e3a2d", qrBg: "#ffffff" },
-          kyoto35: { bg: "#1b1824", ink: "#f6eef8", muted: "#b4a6c4", acc: "#e8b996", hanko: "記憶", sub: "KYOTO 35MM FILM · PAMERAN TAISHU BUNKA", qrFg: "#1b1824", qrBg: "#faf6f0", dark: true },
-          washi:   { bg: "#f7f3fc", ink: "#2a2338", muted: "#756a8a", acc: "#7f68c2", hanko: "記録", sub: "MADING WASHI · PAMERAN TAISHU BUNKA", qrFg: "#2a2338", qrBg: "#ffffff" },
-          neko:    { bg: "#fdf3ef", ink: "#362326", muted: "#8f696d", acc: "#cc5c62", hanko: "招福", sub: "NEKO LUCKY CHARM · PAMERAN TAISHU BUNKA", qrFg: "#362326", qrBg: "#ffffff" },
-          furin:   { bg: "#edf6fd", ink: "#1d3147", muted: "#5b7999", acc: "#3b76ad", hanko: "清涼", sub: "FURIN SUMMER · PAMERAN TAISHU BUNKA", qrFg: "#1d3147", qrBg: "#ffffff" },
-          fuji:    { bg: "#f2edfe", ink: "#282140", muted: "#6c6191", acc: "#6b54b5", hanko: "開運", sub: "FUJI LAVENDER · PAMERAN TAISHU BUNKA", qrFg: "#282140", qrBg: "#ffffff" },
-          ichigo:  { bg: "#fdefef", ink: "#3d212b", muted: "#966172", acc: "#d14d72", hanko: "甘味", sub: "ICHIGO MILK · PAMERAN TAISHU BUNKA", qrFg: "#3d212b", qrBg: "#ffffff" },
-          galeri:  { bg: "#f7f6f9", ink: "#231e2c", muted: "#71697e", acc: "#9e5276", hanko: "展示", sub: "KATALOG GALERI · PAMERAN TAISHU BUNKA", qrFg: "#231e2c", qrBg: "#ffffff" }
-        };
-        const cfg = cfgMap[activeTheme] || cfgMap.sakura;
-
-        // 1. Background fill + theme-specific subtle texture
+        // 1. Background Pattern
         ctx.fillStyle = cfg.bg;
         ctx.fillRect(0, 0, W, H);
-        drawPaperGrain(ctx, W, H, cfg.dark ? 0.045 : 0.032, !!cfg.dark);
-
-        if (activeTheme === "sakura") {
-          // Subtle Seigaiha waves at top & bottom
-          ctx.save();
-          ctx.strokeStyle = "rgba(196, 87, 136, 0.11)";
+        ctx.save();
+        ctx.fillStyle = cfg.patC;
+        ctx.strokeStyle = cfg.patC;
+        if (cfg.pat === "gingham") {
+          const s = 84;
+          for (let x = 0; x < W; x += s * 2) ctx.fillRect(x, 0, s, H);
+          for (let y = 0; y < H; y += s * 2) ctx.fillRect(0, y, W, s);
+        } else if (cfg.pat === "checker") {
+          const s = 76;
+          for (let y = 0; y < H; y += s) {
+            for (let x = 0; x < W; x += s) {
+              if (((Math.floor(x / s) + Math.floor(y / s)) % 2) === 0) ctx.fillRect(x, y, s, s);
+            }
+          }
+        } else if (cfg.pat === "stripes") {
+          for (let x = 0; x < W; x += 96) ctx.fillRect(x, 0, 42, H);
+        } else if (cfg.pat === "grid") {
           ctx.lineWidth = 3;
-          for (let row = 0; row < 4; row++) {
-            for (let col = -1; col < 10; col++) {
-              const cx = col * 140 + (row % 2) * 70;
-              const cy = row * 56;
-              [24, 44, 64].forEach((r) => {
-                ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI, 0); ctx.stroke();
-              });
-            }
+          for (let x = 0; x < W; x += 72) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+          for (let y = 0; y < H; y += 72) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        } else if (cfg.pat === "dots") {
+          for (let y = 44; y < H; y += 80) {
+            for (let x = 44; x < W; x += 80) { ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill(); }
           }
-          ctx.restore();
-        } else if (activeTheme === "matcha") {
-          // Soft woven linen plaid
-          ctx.save();
-          ctx.fillStyle = "rgba(63, 125, 95, 0.045)";
-          for (let x = 0; x < W; x += 80) ctx.fillRect(x, 0, 28, H);
-          for (let y = 0; y < H; y += 80) ctx.fillRect(0, y, W, 28);
-          ctx.restore();
-        } else if (activeTheme === "washi") {
-          // Soft dot-grid
-          ctx.save();
-          ctx.fillStyle = "rgba(127, 104, 194, 0.16)";
-          for (let x = 50; x < W; x += 48) {
-            for (let y = 50; y < H; y += 48) {
-              ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
-            }
+        } else if (cfg.pat === "film") {
+          for (let y = 60; y < H - 60; y += 110) {
+            roundRectPath(ctx, 20, y, 40, 58, 10); ctx.fill();
+            roundRectPath(ctx, W - 60, y, 40, 58, 10); ctx.fill();
           }
-          ctx.restore();
-        } else if (activeTheme === "ichigo") {
-          // Pastel gingham dots
-          ctx.save();
-          ctx.fillStyle = "rgba(209, 77, 114, 0.06)";
-          for (let x = 0; x < W; x += 72) ctx.fillRect(x, 0, 36, H);
-          for (let y = 0; y < H; y += 72) ctx.fillRect(0, y, W, 36);
-          ctx.restore();
-        } else if (activeTheme === "kyoto35") {
-          // 35mm sprocket holes left & right
-          ctx.save();
-          ctx.fillStyle = "#0e0c14";
-          for (let y = 60; y < H - 40; y += 92) {
-            roundRectPath(ctx, 26, y, 44, 54, 10); ctx.fill();
-            roundRectPath(ctx, W - 70, y, 44, 54, 10); ctx.fill();
+        } else if (cfg.pat === "stars") {
+          let seed = 9187;
+          for (let i = 0; i < 110; i++) {
+            seed = (seed * 16807) % 2147483647; const sx = 52 + (seed % (W - 104));
+            seed = (seed * 16807) % 2147483647; const sy = 52 + (seed % (H - 104));
+            ctx.beginPath(); ctx.arc(sx, sy, (i % 4 === 0) ? 7 : 3.5, 0, Math.PI * 2); ctx.fill();
           }
-          ctx.restore();
         }
+        ctx.restore();
 
-        // 2. Header
+        // 2. 10 Unique Outer Borders
+        drawOuterBorder(ctx, cfg.outerStyle, W, H, cfg.borderC, cfg.bg);
+
+        // 3. Header with Kanji "お 守 り の 世 界"
+        const yOff = ["lace", "stamp", "double_jp", "double_neon"].includes(cfg.outerStyle) ? 98 : 84;
         ctx.save();
         ctx.textAlign = "center";
         ctx.fillStyle = cfg.acc;
-        ctx.font = '600 24px "Noto Sans JP", sans-serif';
-        ctx.fillText("お 守 り の 世 界", W / 2, 110);
+        ctx.font = '700 ' + (W < 1300 ? 32 : 36) + 'px "Noto Sans JP", sans-serif';
+        ctx.fillText("お 守 り の 世 界", W / 2, yOff);
         ctx.fillStyle = cfg.ink;
-        ctx.font = '700 62px "Shippori Mincho", serif';
-        ctx.fillText("Omamori no Sekai", W / 2, 184);
-        ctx.fillStyle = cfg.muted;
-        ctx.font = '500 21px "Noto Sans JP", sans-serif';
-        ctx.fillText(cfg.sub, W / 2, 228);
+        ctx.font = '700 ' + (W < 1300 ? 66 : 76) + 'px "Shippori Mincho", serif';
+        ctx.fillText("Omamori no Sekai", W / 2, yOff + 72);
+        ctx.fillStyle = cfg.acc;
+        ctx.font = '700 ' + (W < 1300 ? 22 : 25) + 'px "Noto Sans JP", sans-serif';
+        ctx.fillText(cfg.sub, W / 2, yOff + 114);
         ctx.restore();
 
-        // 3. Draw 3 Photos (slot positions tailored per theme)
-        const photoW = activeTheme === "kyoto35" ? 940 : 980;
-        const photoH = 735;
-        const startX = (W - photoW) / 2;
-        const ys = [285, 1085, 1885];
-        const tilts = activeTheme === "washi" ? [-0.028, 0.022, -0.02] : [0, 0, 0];
+        // 4. Layout Slots with thin photo border & clean side lanes
+        const slots = [];
+        const pad = 9;
+        const topS = yOff + 156;
+        let footY = H - 380;
 
-        ys.forEach((py, idx) => {
-          ctx.save();
-          const cx = startX + photoW / 2;
-          const cy = py + photoH / 2;
-          ctx.translate(cx, cy);
-          ctx.rotate(tilts[idx]);
-
-          // Polaroid/card matte backing
-          const pad = activeTheme === "kyoto35" ? 10 : 22;
-          ctx.shadowColor = cfg.dark ? "rgba(0,0,0,0.45)" : "rgba(42,30,54,0.12)";
-          ctx.shadowBlur = 24;
-          ctx.shadowOffsetY = 10;
-          ctx.fillStyle = activeTheme === "kyoto35" ? "#292436" : "#ffffff";
-          if (activeTheme === "galeri" && idx === 0) {
-            archRectPath(ctx, -photoW / 2 - pad, -photoH / 2 - pad, photoW + pad * 2, photoH + pad * 2, 16);
-          } else {
-            roundRectPath(ctx, -photoW / 2 - pad, -photoH / 2 - pad, photoW + pad * 2, photoH + pad * 2, activeTheme === "kyoto35" ? 8 : 22);
+        if (lObj.id === "polaroid") {
+          const pw = 810, ph = 932, sx = (W - pw) / 2;
+          slots.push([sx, topS, pw, ph]);
+          footY = topS + ph + 46;
+        } else if (lObj.id === "strip3") {
+          const pw = 768, ph = 682, sx = (W - pw) / 2;
+          for (let i = 0; i < 3; i++) slots.push([sx, topS + i * 728, pw, ph]);
+          footY = topS + 3 * 728 + 14;
+        } else if (lObj.id === "strip4") {
+          const pw = 768, ph = 584, sx = (W - pw) / 2;
+          for (let i = 0; i < 4; i++) slots.push([sx, topS + i * 628, pw, ph]);
+          footY = topS + 4 * 628 + 14;
+        } else if (lObj.id === "grid4") {
+          const pw = 536, ph = 626, gap = 54, sx = (W - (pw * 2 + gap)) / 2;
+          for (let i = 0; i < 4; i++) {
+            const col = i % 2, row = Math.floor(i / 2);
+            slots.push([sx + col * (pw + gap), topS + row * (ph + 52), pw, ph]);
           }
+          footY = topS + 2 * (ph + 52) + 12;
+        } else {
+          const pw = 556, ph = 528, gap = 54, sx = (W - (pw * 2 + gap)) / 2;
+          for (let i = 0; i < 6; i++) {
+            const col = i % 2, row = Math.floor(i / 2);
+            slots.push([sx + col * (pw + gap), topS + row * (ph + 48), pw, ph]);
+          }
+          footY = topS + 3 * (ph + 48) + 12;
+        }
+
+        slots.forEach(([px, py, pw, ph], idx) => {
+          const wKind = cfg.winSeq[idx % cfg.winSeq.length];
+          ctx.save();
+          ctx.shadowColor = cfg.dark ? "rgba(0,0,0,0.42)" : "rgba(56,34,62,0.12)";
+          ctx.shadowBlur = 18; ctx.shadowOffsetY = 7;
+          ctx.fillStyle = cfg.frameC;
+          buildWindowPath(ctx, px - pad, py - pad, pw + pad * 2, ph + pad * 2, wKind);
           ctx.fill();
-          ctx.shadowColor = "transparent";
-
-          // Clip photo area
-          ctx.save();
-          if (activeTheme === "galeri" && idx === 0) {
-            archRectPath(ctx, -photoW / 2, -photoH / 2, photoW, photoH, 10);
-          } else {
-            roundRectPath(ctx, -photoW / 2, -photoH / 2, photoW, photoH, activeTheme === "kyoto35" ? 4 : 14);
-          }
-          ctx.clip();
-          ctx.filter = fObj.css;
-          drawImageCover(ctx, photos[idx], -photoW / 2, -photoH / 2, photoW, photoH);
-          ctx.filter = "none";
           ctx.restore();
 
-          // Theme-specific frame accents
-          if (activeTheme === "kyoto35") {
-            ctx.fillStyle = "#e8b996";
-            ctx.font = '600 22px monospace';
-            ctx.textAlign = "left";
-            ctx.fillText("0" + (idx + 1) + "A · OMAMORI 400", -photoW / 2 + 6, photoH / 2 + 34);
-            ctx.textAlign = "right";
-            ctx.fillText("'26 11 27", photoW / 2 - 6, photoH / 2 + 34);
-          } else if (activeTheme === "washi") {
-            const tapeSpecs = [
-              ["#cbbcf6", "stripe", -0.05],
-              ["#aad9f7", "dots", 0.04],
-              ["#f5b8d4", "grid", -0.04]
-            ];
-            const [tc, tp, tr] = tapeSpecs[idx];
-            drawWashiTape(ctx, 0, -photoH / 2 - 18, 220, 56, tc, tp, tr);
-          } else if (activeTheme === "galeri") {
-            ctx.strokeStyle = cfg.muted;
-            ctx.lineWidth = 2;
-            const m = 14;
-            const rx = photoW / 2 + 12;
-            const ry = photoH / 2 + 12;
-            ctx.beginPath(); ctx.moveTo(rx - m, ry); ctx.lineTo(rx + m, ry); ctx.moveTo(rx, ry - m); ctx.lineTo(rx, ry + m); ctx.stroke();
-          }
-
+          ctx.save();
+          buildWindowPath(ctx, px, py, pw, ph, wKind);
+          ctx.clip();
+          drawFilteredPhoto(ctx, photos[idx] || photos[0], px, py, pw, ph, fObj, S);
           ctx.restore();
         });
 
-        // 4. Theme-specific handcrafted vector stickers around the strip
-        if (activeTheme === "sakura") {
-          drawOmamoriSticker(ctx, 130, 315, 1.0, "#f5b8d5", "#c45788", "縁");
-          drawSakuraFlower(ctx, 1075, 290, 44, "#f7bed9", 0.2);
-          drawSakuraFlower(ctx, 1055, 1075, 36, "#f4a9cc", -0.4);
-          drawSakuraFlower(ctx, 128, 1895, 42, "#f7bed9", 0.5);
-          drawOmamoriSticker(ctx, 1072, 1920, 0.92, "#d8cdf9", "#6b54b5", "福");
-        } else if (activeTheme === "matcha") {
-          drawDangoSticker(ctx, 128, 340, 1.0, -0.32);
-          drawMatchaCup(ctx, 1070, 1110, 0.96);
-          drawDangoSticker(ctx, 1068, 1940, 0.9, 0.28);
-          drawOmamoriSticker(ctx, 130, 1915, 0.9, "#a7d6b4", "#3f7d5f", "健");
-        } else if (activeTheme === "neko") {
-          drawNekoSticker(ctx, 135, 320, 0.95);
-          drawOmamoriSticker(ctx, 1072, 1100, 0.95, "#f7c4c8", "#cc5c62", "福");
-          drawNekoSticker(ctx, 1062, 1920, 0.9);
-          drawSakuraFlower(ctx, 132, 1900, 38, "#f5b8c2", 0.3);
-        } else if (activeTheme === "furin") {
-          drawFurinSticker(ctx, 132, 330, 0.95);
-          drawFurinSticker(ctx, 1070, 1110, 0.9);
-          drawOmamoriSticker(ctx, 130, 1920, 0.92, "#b5daf9", "#3b76ad", "安");
-        } else if (activeTheme === "fuji") {
-          drawFujiSticker(ctx, 1060, 320, 0.9);
-          drawOmamoriSticker(ctx, 132, 1105, 0.92, "#d8cdf9", "#6b54b5", "運");
-          drawFujiSticker(ctx, 140, 1925, 0.85);
-          drawSakuraFlower(ctx, 1075, 1900, 36, "#e3d6fb", 0.25);
-        } else if (activeTheme === "ichigo") {
-          drawStrawberry(ctx, 130, 315, 1.05, -0.2);
-          drawStrawberry(ctx, 1072, 1100, 1.0, 0.25);
-          drawSakuraFlower(ctx, 130, 1110, 34, "#f9c5d5", 0.1);
-          drawStrawberry(ctx, 135, 1915, 0.95, 0.18);
-          drawOmamoriSticker(ctx, 1070, 1920, 0.92, "#f8bfd0", "#d14d72", "縁");
-        } else if (activeTheme === "galeri") {
-          // Vertical Japanese exhibition colophon
-          ctx.save();
-          ctx.fillStyle = cfg.muted;
-          ctx.font = '500 24px "Shippori Mincho", serif';
-          ctx.textAlign = "center";
-          "日本の伝統的なお守り".split("").forEach((ch, ci) => {
-            ctx.fillText(ch, 54, 420 + ci * 36);
-          });
-          ctx.restore();
+        // 5. 4 Unique Icons Strictly Inside Side Lanes (Zero Frame Overlap)
+        const borderInset = (cfg.outerStyle === "film") ? 88 : 56;
+        const minFx = Math.min(...slots.map((s) => s[0] - pad));
+        const maxFx = Math.max(...slots.map((s) => s[0] + s[2] + pad));
+        const leftLaneW = (minFx - 10) - borderInset;
+        const rightLaneW = (W - borderInset) - (maxFx + 10);
+        const leftCx = borderInset + leftLaneW / 2;
+        const rightCx = (maxFx + 10) + rightLaneW / 2;
+        const maxIcW = Math.min(leftLaneW, rightLaneW) - 8;
+        const maxIcH = Math.min(182, maxIcW * 1.45);
+
+        let laneAnchors = [];
+        if (lObj.id === "polaroid") {
+          const s0 = slots[0];
+          laneAnchors = [
+            [rightCx, s0[1] + s0[3] * 0.22],
+            [leftCx,  s0[1] + s0[3] * 0.36],
+            [rightCx, s0[1] + s0[3] * 0.72],
+            [leftCx,  s0[1] + s0[3] * 0.80]
+          ];
+        } else if (lObj.id === "strip3") {
+          laneAnchors = [
+            [rightCx, slots[0][1] + slots[0][3] * 0.35],
+            [leftCx,  slots[1][1] + slots[1][3] * 0.32],
+            [rightCx, slots[1][1] + slots[1][3] * 0.78],
+            [leftCx,  slots[2][1] + slots[2][3] * 0.68]
+          ];
+        } else if (lObj.id === "strip4") {
+          laneAnchors = [
+            [rightCx, slots[0][1] + slots[0][3] * 0.48],
+            [leftCx,  slots[1][1] + slots[1][3] * 0.50],
+            [rightCx, slots[2][1] + slots[2][3] * 0.50],
+            [leftCx,  slots[3][1] + slots[3][3] * 0.52]
+          ];
+        } else if (lObj.id === "grid4") {
+          laneAnchors = [
+            [leftCx,  slots[0][1] + slots[0][3] * 0.34],
+            [rightCx, slots[1][1] + slots[1][3] * 0.36],
+            [leftCx,  slots[2][1] + slots[2][3] * 0.68],
+            [rightCx, slots[3][1] + slots[3][3] * 0.66]
+          ];
+        } else {
+          laneAnchors = [
+            [leftCx,  slots[0][1] + slots[0][3] * 0.48],
+            [rightCx, slots[3][1] + slots[3][3] * 0.42],
+            [leftCx,  slots[4][1] + slots[4][3] * 0.55],
+            [rightCx, slots[5][1] + slots[5][3] * 0.55]
+          ];
         }
 
-        // 5. Footer Area with Hanko Stamp, Exhibition Title, Auto Note & Real Scannable QR Code
-        const footY = 2720;
+        cfg.icons.forEach(([key, deg], idxIc) => {
+          const [cx, cy] = laneAnchors[idxIc];
+          drawStickerInLane(ctx, key, cx, cy, maxIcW, maxIcH, deg);
+        });
+
+        // 6. Clean Footer + Verified Scannable QR Code
+        const footH = H - footY;
+        const padX = 92;
+        const qrSize = Math.min(252, Math.max(200, footH - 68));
+        const qrX = W - padX - qrSize;
+        const qrY = footY + (footH - qrSize) / 2 - 12;
+        drawQrCode(ctx, qrX, qrY, qrSize, "#1a1624", "#ffffff");
+
         ctx.save();
-        ctx.strokeStyle = cfg.dark ? "rgba(255,255,255,0.16)" : "rgba(60,40,70,0.12)";
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(110, footY - 24); ctx.lineTo(W - 110, footY - 24); ctx.stroke();
-
-        // Left: Hanko + Title + Auto Caption
-        drawHanko(ctx, 178, footY + 128, 112, cfg.acc, cfg.hanko);
-
         ctx.textAlign = "left";
+        const midY = footY + footH / 2 - 12;
         ctx.fillStyle = cfg.ink;
-        ctx.font = '700 44px "Shippori Mincho", serif';
-        ctx.fillText("Omamori no Sekai", 268, footY + 94);
+        ctx.font = '700 ' + (W < 1300 ? 48 : 54) + 'px "Shippori Mincho", serif';
+        ctx.fillText("Omamori no Sekai", padX, midY - 26);
 
         ctx.fillStyle = cfg.acc;
-        ctx.font = '600 24px "Noto Sans JP", sans-serif';
-        ctx.fillText("お守りの世界 · Taishu Bunka", 268, footY + 138);
+        ctx.font = '600 ' + (W < 1300 ? 25 : 28) + 'px "Noto Sans JP", sans-serif';
+        ctx.fillText("Nihon Taishū Bunka Exhibition '26", padX, midY + 20);
 
-        ctx.fillStyle = cfg.muted;
-        ctx.font = '500 21px "Noto Sans JP", sans-serif';
-        ctx.fillText("Scan QR untuk buka panduan pameran", 268, footY + 184);
-        ctx.fillText("& rakit replika omamori sendiri", 268, footY + 216);
-
-        // Right: Real Scannable QR Code (260 x 260 px -> ultra crisp!)
-        const qrSize = 256;
-        drawQrCode(ctx, W - 110 - qrSize, footY + 2, qrSize, cfg.qrFg, cfg.qrBg);
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = cfg.muted;
-        ctx.font = '500 18px "Noto Sans JP", sans-serif';
-        ctx.fillText("SCAN WEB PAMERAN", W - 110 - qrSize / 2, footY + qrSize + 28);
+        ctx.fillStyle = cfg.ink;
+        ctx.globalAlpha = 0.74;
+        ctx.font = '600 ' + (W < 1300 ? 21 : 23) + 'px "Noto Sans JP", sans-serif';
+        ctx.fillText("お守りの世界 · Scan QR untuk buka web", padX, midY + 58);
+        ctx.globalAlpha = 1;
         ctx.restore();
 
-        // Export crisp preview
-        stripPreviewImg.src = workCanvas.toDataURL("image/png");
+        ctx.restore();
+
+        // Efficient lossless preview update (keeps mobile RAM clean)
+        if (workCanvas.toBlob) {
+          workCanvas.toBlob((blob) => {
+            if (!blob) { stripPreviewImg.src = workCanvas.toDataURL("image/png"); return; }
+            if (previewBlobUrl) URL.revokeObjectURL(previewBlobUrl);
+            previewBlobUrl = URL.createObjectURL(blob);
+            stripPreviewImg.src = previewBlobUrl;
+          }, "image/png");
+        } else {
+          stripPreviewImg.src = workCanvas.toDataURL("image/png");
+        }
       }
 
       btnDownload.addEventListener("click", () => {
-        const a = document.createElement("a");
-        a.download = "omamori-photostrip-" + activeTheme + ".png";
-        a.href = workCanvas.toDataURL("image/png");
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        showToast("Photostrip HD berhasil diunduh!");
+        const fname = "omamori-" + activeLayout + "-" + activeTheme + ".png";
+        if (workCanvas.toBlob) {
+          workCanvas.toBlob((blob) => {
+            if (!blob) {
+              const a = document.createElement("a");
+              a.download = fname;
+              a.href = workCanvas.toDataURL("image/png");
+              document.body.appendChild(a); a.click(); a.remove();
+              showToast("Foto berhasil diunduh!");
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.download = fname;
+            a.href = url;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            showToast("Foto berhasil diunduh!");
+          }, "image/png");
+        } else {
+          const a = document.createElement("a");
+          a.download = fname;
+          a.href = workCanvas.toDataURL("image/png");
+          document.body.appendChild(a); a.click(); a.remove();
+          showToast("Foto berhasil diunduh!");
+        }
       });
 
       // Init
+      buildLayoutRails();
       buildFilterRails();
       buildThemeRail();
       updateSlotsUI();

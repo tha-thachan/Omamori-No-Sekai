@@ -82,17 +82,20 @@
       </div>
 
       <!-- Mini Kuis Interaktif Tebak Fakta Omamori -->
-      <div class="trivia-box reveal-item" id="triviaBox">
-        <div class="trivia-head">
-          <span class="omikuji-result-tag" style="margin:0;">Kuis Singkat Pengunjung</span>
-          <span class="ctrl-count" id="triviaCounter">Pertanyaan 01 / 03</span>
-        </div>
-        <div class="trivia-q" id="triviaQ"></div>
-        <div class="trivia-opts" id="triviaOpts"></div>
-        <div class="trivia-feedback" id="triviaFeedback"></div>
-        <div class="step-controls" style="padding-top:12px;">
-          <span class="ctrl-count" id="triviaScore">Skor: 0 / 3</span>
-          <button type="button" class="ctrl-btn" id="btnNextTrivia">Pertanyaan Berikutnya →</button>
-        </div>
-      </div>
-    </section>
+  <div class="trivia-box reveal-item" id="triviaBox">
+    <div class="trivia-head">
+      <span class="omikuji-result-tag" style="margin:0;">Kuis Singkat Pengunjung</span>
+      <span class="ctrl-count" id="triviaCounter">Pertanyaan 01 / 06</span>
+    </div>
+    <div class="trivia-progress" aria-hidden="true">
+      <div class="trivia-progress-bar" id="triviaProgressBar"></div>
+    </div>
+    <div class="trivia-q" id="triviaQ"></div>
+    <div class="trivia-opts" id="triviaOpts"></div>
+    <div class="trivia-feedback" id="triviaFeedback"></div>
+    <div class="step-controls" style="padding-top:12px;gap:8px;flex-wrap:wrap;">
+      <span class="ctrl-count" id="triviaScore">Skor: 0 / 6</span>
+      <button type="button" class="ctrl-btn" id="btnNextTrivia" style="background:var(--sumi);color:var(--kinari);border-color:var(--sumi);">Pertanyaan Berikutnya →</button>
+    </div>
+  </div>
+</section>

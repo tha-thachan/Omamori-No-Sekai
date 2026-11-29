@@ -1,59 +1,139 @@
 :root {
-  /* Palet terang : Ice Blue & White lembut */
-  --kinari: #f3f7fb;
+  /* Palet terang : Pink Pastel Cold (Cool Sakura Mist, Rose Quartz, Lavender-Slate) */
+  --kinari: #fbf6f9;
   --shiro: #ffffff;
-  --sumi: #1b2838;
-  --hai: #5a6d82;
-  --line: #d4e0ec;
-  --line-soft: #e6eff6;
-  --shu: #3d6b99;
-  --sakura: #eef4fa;
-  --sakura-border: #d4e2f0;
-  --matcha: #e8f3f1;
-  --matcha-border: #cce2de;
-  --matcha-ink: #2f615a;
-  --asagi: #e2eef8;
-  --asagi-border: #c5dcf0;
-  --asagi-ink: #2d567c;
-  --kuchinashi: #edf3f9;
-  --kuchinashi-border: #d2e0ee;
-  --kuchinashi-ink: #345a7d;
-  --fuji: #ececf7;
-  --fuji-border: #d5d6ec;
-  --card-back-bg: #1b2838;
-  --card-back-fg: #f0f6fc;
-  --card-back-muted: #b5c7da;
-  --header-bg: rgba(243, 247, 251, 0.90);
-  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --sumi: #251f2f;
+  --hai: #695f75;
+  --line: rgba(152, 118, 152, 0.18);
+  --line-soft: rgba(152, 118, 152, 0.09);
+  --line-ghost: rgba(152, 118, 152, 0.10);
+  --shu: #c45788;
+  --shu-soft: #fcebf3;
+
+  /* Warna pastel cold cerah sesuai penjelasan tiap jenis omamori (depan & belakang selaras) */
+  --sakura: #fcecf4;
+  --sakura-border: rgba(214, 134, 174, 0.24);
+  --sakura-back: #f9d5e7;
+  --sakura-back-ink: #5b1f3e;
+  --sakura-back-muted: #824264;
+
+  --anzan: #fdf3f8;
+  --anzan-border: rgba(220, 154, 190, 0.24);
+  --anzan-back: #fae0ef;
+  --anzan-back-ink: #612647;
+  --anzan-back-muted: #87496c;
+
+  --matcha: #ebf8f3;
+  --matcha-border: rgba(112, 184, 162, 0.24);
+  --matcha-ink: #1e5344;
+  --matcha-back: #d2f0e5;
+  --matcha-back-ink: #164034;
+  --matcha-back-muted: #39695b;
+
+  --asagi: #edf5fe;
+  --asagi-border: rgba(116, 168, 222, 0.24);
+  --asagi-ink: #224b78;
+  --asagi-back: #d5e9fc;
+  --asagi-back-ink: #193b61;
+  --asagi-back-muted: #3e6188;
+
+  --kuchinashi: #fcfbe5;
+  --kuchinashi-border: rgba(206, 190, 96, 0.26);
+  --kuchinashi-ink: #61571a;
+  --kuchinashi-back: #f6efbe;
+  --kuchinashi-back-ink: #473f10;
+  --kuchinashi-back-muted: #6e6429;
+
+  --fuji: #f3effe;
+  --fuji-border: rgba(158, 138, 220, 0.24);
+  --fuji-back: #e2d9fc;
+  --fuji-back-ink: #38256b;
+  --fuji-back-muted: #5c488f;
+
+  --aka: #fcedf2;
+  --aka-border: rgba(212, 120, 150, 0.24);
+  --aka-back: #f7d3e0;
+  --aka-back-ink: #601d35;
+  --aka-back-muted: #874059;
+
+  --card-back-bg: #f9d5e7;
+  --card-back-fg: #5b1f3e;
+  --card-back-muted: #824264;
+  --header-bg: rgba(251, 246, 249, 0.84);
+
+  --shadow-soft: 0 8px 28px rgba(108, 66, 102, 0.055);
+  --shadow-hover: 0 14px 36px rgba(108, 66, 102, 0.105);
+  --shadow-dialog: 0 24px 58px rgba(58, 34, 62, 0.14);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
   --ease-flip: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
-  /* Palet gelap : Dark Cokelat hangat (Espresso & Krem Latte) */
-  --kinari: #241914;
-  --shiro: #2f211b;
-  --sumi: #f3e8dc;
-  --hai: #bfa998;
-  --line: #4a362c;
-  --line-soft: #3a2a22;
-  --shu: #d98c5f;
-  --sakura: #3a2722;
-  --sakura-border: #573b34;
-  --matcha: #292c24;
-  --matcha-border: #404639;
-  --matcha-ink: #b2c9a6;
-  --asagi: #282b30;
-  --asagi-border: #3f444c;
-  --asagi-ink: #a8c2d4;
-  --kuchinashi: #3b2d20;
-  --kuchinashi-border: #594430;
-  --kuchinashi-ink: #e5be8a;
-  --fuji: #33272c;
-  --fuji-border: #4d3b43;
-  --card-back-bg: #1c130f;
-  --card-back-fg: #f5ece1;
-  --card-back-muted: #c9b4a2;
-  --header-bg: rgba(36, 25, 20, 0.92);
+  /* Palet gelap : Cool Twilight Plum & Sakura Mist yang sejuk */
+  --kinari: #17141f;
+  --shiro: #211d2c;
+  --sumi: #f4eef7;
+  --hai: #b3a7c2;
+  --line: rgba(210, 178, 218, 0.15);
+  --line-soft: rgba(210, 178, 218, 0.085);
+  --line-ghost: rgba(210, 178, 218, 0.10);
+  --shu: #ea8eb9;
+  --shu-soft: rgba(234, 142, 185, 0.16);
+
+  --sakura: #2e1e2b;
+  --sakura-border: rgba(236, 150, 194, 0.22);
+  --sakura-back: #40273c;
+  --sakura-back-ink: #fcebf4;
+  --sakura-back-muted: #dcb6cb;
+
+  --anzan: #2d202d;
+  --anzan-border: rgba(238, 170, 208, 0.22);
+  --anzan-back: #3e2a40;
+  --anzan-back-ink: #fdf1f8;
+  --anzan-back-muted: #dec0d4;
+
+  --matcha: #1a2c29;
+  --matcha-border: rgba(130, 206, 184, 0.22);
+  --matcha-ink: #a6e2d0;
+  --matcha-back: #223d39;
+  --matcha-back-ink: #e8faf4;
+  --matcha-back-muted: #aed6ca;
+
+  --asagi: #1c2638;
+  --asagi-border: rgba(134, 188, 240, 0.22);
+  --asagi-ink: #a8d4fa;
+  --asagi-back: #24354f;
+  --asagi-back-ink: #eaf4fe;
+  --asagi-back-muted: #b0cce8;
+
+  --kuchinashi: #2b291f;
+  --kuchinashi-border: rgba(226, 212, 118, 0.22);
+  --kuchinashi-ink: #eee49a;
+  --kuchinashi-back: #3b3824;
+  --kuchinashi-back-ink: #fcf9dc;
+  --kuchinashi-back-muted: #d8d1a0;
+
+  --fuji: #262038;
+  --fuji-border: rgba(182, 160, 238, 0.22);
+  --fuji-back: #342b4f;
+  --fuji-back-ink: #f3effe;
+  --fuji-back-muted: #c9bfe8;
+
+  --aka: #311d28;
+  --aka-border: rgba(234, 138, 172, 0.22);
+  --aka-back: #442537;
+  --aka-back-ink: #fdebf2;
+  --aka-back-muted: #e0b8c9;
+
+  --card-back-bg: #40273c;
+  --card-back-fg: #fcebf4;
+  --card-back-muted: #dcb6cb;
+  --header-bg: rgba(23, 20, 31, 0.84);
+
+  --shadow-soft: 0 10px 28px rgba(8, 5, 16, 0.34);
+  --shadow-hover: 0 16px 36px rgba(8, 5, 16, 0.44);
+  --shadow-dialog: 0 24px 58px rgba(8, 5, 16, 0.56);
 }
 
 * {
@@ -1144,7 +1224,7 @@ section {
   border-color: var(--sumi);
 }
 
-.flip-card[data-tone="sakura"] .flip-front { background: var(--sakura); border-color: var(--sakura-border); }
+.flip-card[data-tone="sakura"] .flip-front { background: var(--sakura); border-color: var(--asagi-border); }
 .flip-card[data-tone="matcha"] .flip-front { background: var(--matcha); border-color: var(--matcha-border); }
 .flip-card[data-tone="asagi"] .flip-front { background: var(--asagi); border-color: var(--asagi-border); }
 .flip-card[data-tone="kuchinashi"] .flip-front { background: var(--kuchinashi); border-color: var(--kuchinashi-border); }
@@ -2676,4 +2756,940 @@ footer {
     border-left: 1px solid var(--shu);
     border-color: var(--shu);
   }
+}
+/* =====================================================================
+   PEMBARUAN ESTETIKA PASTEL HANGAT, DIALOG LEMBUT & ANIMASI INTERAKTIF
+   ===================================================================== */
+
+/* Latar halus berpola titik pastel hangat di gerbang pembuka */
+.opening-gate {
+  background-color: var(--kinari);
+  background-image:
+    radial-gradient(circle at 16% 20%, var(--sakura) 0%, transparent 50%),
+    radial-gradient(circle at 86% 80%, var(--fuji) 0%, transparent 50%);
+  background-size: 100% 100%;
+}
+
+/* Dialog Pembuka & Pop-Up Modal: Sudut lembut, garis tepi samar, aksen pita pastel */
+.gate-frame,
+.modal-card {
+  border: 1px solid var(--line-ghost);
+  border-radius: 24px;
+  box-shadow: var(--shadow-dialog);
+  overflow: hidden;
+}
+
+.gate-frame::before,
+.modal-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f3b8d6, #d4c4fa, #bae4f5, #f5c6df);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.gate-quote-box {
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--kinari);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+
+.gate-enter-btn,
+.btn {
+  border-radius: 999px;
+  transition: transform 0.38s var(--ease-spring), background-color 0.32s var(--ease-smooth), color 0.32s var(--ease-smooth), border-color 0.32s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+}
+
+.gate-enter-btn:hover,
+.btn-ink:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 24px rgba(196, 87, 136, 0.22);
+}
+
+.btn-ghost {
+  border-color: var(--line);
+  background: var(--shiro);
+}
+
+.btn-ghost:hover {
+  border-color: var(--shu);
+  color: var(--shu);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Samarkan garis tepi semua kotak/kartu konten jadi lembut & melayang halus */
+.hero-photo,
+.anatomy-stage,
+.anatomy-info,
+.era-card,
+.color-guide,
+.omikuji-box,
+.replica-stage,
+.studio-controls,
+.etika-demo,
+.materials-box,
+.diy-panel,
+.trivia-box,
+.booth-note,
+.member-card {
+  border: 1px solid var(--line-ghost);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.45s var(--ease-smooth),
+    box-shadow 0.45s var(--ease-smooth),
+    background-color 0.55s var(--ease-smooth),
+    border-color 0.45s var(--ease-smooth);
+}
+
+.hero-photo {
+  padding: 12px;
+  border-radius: 20px;
+}
+
+.hero-photo-frame {
+  border-radius: 12px;
+}
+
+.member-card:hover,
+.anatomy-stage:hover,
+.anatomy-info:hover,
+.era-card:hover,
+.omikuji-box:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.track-switch {
+  border: 1px solid var(--line-ghost);
+  border-radius: 999px;
+  padding: 4px;
+  box-shadow: var(--shadow-soft);
+}
+
+.track-btn {
+  border-radius: 999px;
+  transition: all 0.35s var(--ease-spring);
+}
+
+.ctrl-btn,
+.anatomy-tab,
+.opt-chip,
+.custom-color-chip,
+.diy-num-btn,
+.mat-btn,
+.trivia-opt {
+  border-color: var(--line-ghost);
+  border-radius: 10px;
+  transition:
+    transform 0.32s var(--ease-spring),
+    background-color 0.3s var(--ease-smooth),
+    border-color 0.3s var(--ease-smooth),
+    color 0.3s var(--ease-smooth),
+    box-shadow 0.32s var(--ease-smooth);
+}
+
+.ctrl-btn:hover,
+.opt-chip:hover,
+.anatomy-tab:hover,
+.filter-btn:hover,
+.diy-num-btn:hover,
+.mat-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.ctrl-btn:active,
+.opt-chip:active,
+.filter-btn:active,
+.sym-btn:active,
+.trivia-opt:active {
+  transform: scale(0.96);
+}
+
+.studio-select,
+.studio-input {
+  border: 1px solid var(--line-ghost);
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+
+.demo-stage,
+.omikuji-shaker {
+  border: 1px solid var(--line-ghost);
+  border-radius: 14px;
+}
+
+/* === 9 Kartu Omamori: Bagian Depan & Belakang Selaras Warna Pastel === */
+.flip-card {
+  height: 254px;
+  transition: transform 0.42s var(--ease-spring);
+}
+
+.flip-card:hover {
+  transform: translateY(-4px);
+}
+
+.flip-inner {
+  transition: transform 0.85s var(--ease-spring);
+}
+
+.flip-card:hover .flip-inner {
+  transform: translateY(0);
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  border-radius: 18px;
+  padding: 22px 20px;
+  border: 1px solid var(--line-ghost);
+  box-shadow: var(--shadow-soft);
+}
+
+.flip-card:hover .flip-front,
+.flip-card:hover .flip-back {
+  box-shadow: var(--shadow-hover);
+  border-color: var(--line);
+}
+
+/* Warna Depan & Belakang yang cocok untuk masing-masing jenis (Cerah & Gelap) */
+.flip-card[data-tone="sakura"] .flip-front { background: var(--sakura); border-color: var(--asagi-border); }
+.flip-card[data-tone="sakura"] .flip-back  { background: var(--sakura-back); border-color: var(--asagi-border); color: var(--sakura-back-ink); }
+.flip-card[data-tone="sakura"] .flip-back p { color: var(--sakura-back-ink); }
+.flip-card[data-tone="sakura"] .flip-back .back-meta { color: var(--sakura-back-muted); border-top-color: var(--sakura-border); }
+
+.flip-card[data-tone="anzan"] .flip-front { background: var(--anzan); border-color: var(--anzan-border); }
+.flip-card[data-tone="anzan"] .flip-back  { background: var(--anzan-back); border-color: var(--anzan-border); color: var(--anzan-back-ink); }
+.flip-card[data-tone="anzan"] .flip-back p { color: var(--anzan-back-ink); }
+.flip-card[data-tone="anzan"] .flip-back .back-meta { color: var(--anzan-back-muted); border-top-color: var(--anzan-border); }
+
+.flip-card[data-tone="matcha"] .flip-front { background: var(--matcha); border-color: var(--matcha-border); }
+.flip-card[data-tone="matcha"] .flip-back  { background: var(--matcha-back); border-color: var(--matcha-border); color: var(--matcha-back-ink); }
+.flip-card[data-tone="matcha"] .flip-back p { color: var(--matcha-back-ink); }
+.flip-card[data-tone="matcha"] .flip-back .back-meta { color: var(--matcha-back-muted); border-top-color: var(--matcha-border); }
+
+.flip-card[data-tone="asagi"] .flip-front { background: var(--asagi); border-color: var(--asagi-border); }
+.flip-card[data-tone="asagi"] .flip-back  { background: var(--asagi-back); border-color: var(--asagi-border); color: var(--asagi-back-ink); }
+.flip-card[data-tone="asagi"] .flip-back p { color: var(--asagi-back-ink); }
+.flip-card[data-tone="asagi"] .flip-back .back-meta { color: var(--asagi-back-muted); border-top-color: var(--asagi-border); }
+
+.flip-card[data-tone="kuchinashi"] .flip-front { background: var(--kuchinashi); border-color: var(--kuchinashi-border); }
+.flip-card[data-tone="kuchinashi"] .flip-back  { background: var(--kuchinashi-back); border-color: var(--kuchinashi-border); color: var(--kuchinashi-back-ink); }
+.flip-card[data-tone="kuchinashi"] .flip-back p { color: var(--kuchinashi-back-ink); }
+.flip-card[data-tone="kuchinashi"] .flip-back .back-meta { color: var(--kuchinashi-back-muted); border-top-color: var(--kuchinashi-border); }
+
+.flip-card[data-tone="fuji"] .flip-front { background: var(--fuji); border-color: var(--fuji-border); }
+.flip-card[data-tone="fuji"] .flip-back  { background: var(--fuji-back); border-color: var(--fuji-border); color: var(--fuji-back-ink); }
+.flip-card[data-tone="fuji"] .flip-back p { color: var(--fuji-back-ink); }
+.flip-card[data-tone="fuji"] .flip-back .back-meta { color: var(--fuji-back-muted); border-top-color: var(--fuji-border); }
+
+.flip-card[data-tone="aka"] .flip-front { background: var(--aka); border-color: var(--aka-border); }
+.flip-card[data-tone="aka"] .flip-back  { background: var(--aka-back); border-color: var(--aka-border); color: var(--aka-back-ink); }
+.flip-card[data-tone="aka"] .flip-back p { color: var(--aka-back-ink); }
+.flip-card[data-tone="aka"] .flip-back .back-meta { color: var(--aka-back-muted); border-top-color: var(--aka-border); }
+
+.flip-card.card-pop {
+  animation: cardFilterIn 0.48s var(--ease-spring) both;
+}
+
+@keyframes cardFilterIn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* === Animasi Gerak Halus & Interaktif (GPU-only, tanpa blur) === */
+.anatomy-svg {
+  animation: gentleFloat 5.2s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.anatomy-pin.active::after {
+  animation: pinPulse 2.2s var(--ease-smooth) infinite;
+}
+
+@keyframes pinPulse {
+  0% { opacity: 0.65; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.75); }
+}
+
+.replica-pouch-wrap.charm-pop {
+  animation: charmPop 0.45s var(--ease-spring);
+}
+
+@keyframes charmPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.modal-backdrop.open .modal-stamp {
+  animation: stampPop 0.55s var(--ease-spring) 0.1s both;
+}
+
+@keyframes stampPop {
+  0% { opacity: 0; transform: scale(0.6) rotate(-14deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-4deg); }
+}
+
+/* Kelopak sakura lembut di layar gerbang pembuka */
+.ambient-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gate-frame {
+  z-index: 2;
+}
+
+.ambient-petal {
+  position: absolute;
+  top: -24px;
+  width: 12px;
+  height: 16px;
+  border-radius: 65% 35% 65% 35%;
+  background: #f5bdd8;
+  opacity: 0.45;
+  animation: petalDrift var(--dur, 11s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+[data-theme="dark"] .ambient-petal {
+  background: #df8fb6;
+  opacity: 0.25;
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: 0.45; }
+  50% {
+    transform: translate3d(var(--sway, 34px), 52vh, 0) rotate(170deg);
+  }
+  88% { opacity: 0.35; }
+  100% {
+    transform: translate3d(calc(var(--sway, 34px) * -0.6), 112vh, 0) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+/* Percikan interaktif (kanji / kelopak mini) saat klik fitur penting */
+.spark-particle {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 150;
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.95rem;
+  color: var(--shu);
+  user-select: none;
+  will-change: transform, opacity;
+  animation: sparkBurst 0.9s var(--ease-smooth) forwards;
+}
+
+@keyframes sparkBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.5) rotate(0deg);
+  }
+  20% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(1.15) rotate(var(--rot));
+  }
+}
+
+/* === Pembaruan UI Kuis 100 Bank Soal === */
+.trivia-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.trivia-size-switch {
+  display: inline-flex;
+  background: var(--kinari);
+  border: 1px solid var(--line-ghost);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.size-pill {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--hai);
+  transition: all 0.28s var(--ease-spring);
+}
+
+.size-pill:hover {
+  color: var(--sumi);
+}
+
+.size-pill.active {
+  background: var(--shu);
+  color: #fffcf8;
+}
+
+.trivia-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--kinari);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.trivia-progress-bar {
+  height: 100%;
+  width: 25%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--shu), #b39cf2);
+  transition: width 0.5s var(--ease-smooth);
+}
+
+.trivia-opt {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line-ghost);
+}
+
+.trivia-opt:hover:not(:disabled) {
+  border-color: var(--shu);
+  background: var(--shiro);
+  box-shadow: var(--shadow-soft);
+}
+/* === Layout Profil Tim Model Awal (Avatar Bulat Serasi + Tepi Bubble Lembut) === */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.member-card {
+  background: var(--shiro);
+  border: 1px solid var(--sakura-border);
+  border-radius: 20px;
+  padding: 15px 14px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.38s var(--ease-spring), box-shadow 0.38s var(--ease-smooth), border-color 0.3s var(--ease-smooth), background-color 0.55s var(--ease-smooth);
+}
+
+.member-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--shu);
+  box-shadow: var(--shadow-hover);
+}
+
+.member-photo {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 42%;
+  border: 2px solid var(--sakura-border);
+  flex-shrink: 0;
+  background: var(--kinari);
+  display: block;
+  transition: transform 0.45s var(--ease-spring), border-color 0.3s var(--ease-smooth);
+}
+
+.member-card:hover .member-photo {
+  transform: scale(1.06);
+  border-color: var(--shu);
+}
+
+.member-info h3 {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.94rem;
+  color: var(--sumi);
+  line-height: 1.32;
+  margin-bottom: 3px;
+}
+
+.member-nim {
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: var(--hai);
+}
+
+@media (max-width: 780px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Highlight ringkas asal-usul era pada bagian 02 Linimasa */
+.era-origin {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--sumi);
+  background: var(--asagi);
+  border: 1px solid var(--asagi-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.era-origin strong {
+  color: var(--asagi-ink);
+  font-weight: 600;
+}
+/* =====================================================================
+   PINK PASTEL COLD · TEPI BUBBLE LEMBUT (TIDAK KOTAK KAKU) & KELOPAK
+   ===================================================================== */
+
+/* Dialog & kartu besar: sudut bubble halus, tepi samar nyaris menyatu */
+.gate-frame,
+.modal-card {
+  border-radius: 30px;
+  border: 1px solid var(--line-ghost);
+}
+
+.hero-photo,
+.anatomy-stage,
+.anatomy-info,
+.era-card,
+.color-guide,
+.omikuji-box,
+.replica-stage,
+.studio-controls,
+.etika-demo,
+.materials-box,
+.diy-panel,
+.trivia-box,
+.booth-note {
+  border-radius: 24px;
+  border: 1px solid var(--line-ghost);
+}
+
+.hero-photo-frame {
+  border-radius: 16px;
+}
+
+/* Bubble teks di dalam kartu (quote, catatan, asal-usul era, detail) */
+.gate-quote-box,
+.anatomy-note,
+.era-origin,
+.era-detail,
+.demo-stage,
+.omikuji-shaker,
+.rep-ofuda {
+  border-radius: 18px;
+}
+
+.anatomy-note,
+.era-detail {
+  border: 1px solid var(--sakura-border);
+  border-left: 3px solid var(--shu);
+  background: var(--sakura);
+  padding: 12px 16px;
+}
+
+.era-origin {
+  background: var(--fuji);
+  border: 1px solid var(--fuji-border);
+  border-radius: 18px;
+  padding: 12px 16px;
+}
+
+.era-origin strong {
+  color: var(--fuji-back-ink);
+}
+
+[data-theme="dark"] .era-origin strong {
+  color: var(--fuji-back-ink);
+}
+
+.era-period {
+  border-radius: 999px;
+  padding: 4px 13px;
+  background: var(--sakura);
+  color: var(--shu);
+  border: 1px solid var(--sakura-border);
+}
+
+/* Tombol, chip, & opsi jawaban gaya bubble pill lembut */
+.ctrl-btn,
+.anatomy-tab,
+.opt-chip,
+.custom-color-chip {
+  border-radius: 999px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.diy-num-btn {
+  border-radius: 14px;
+}
+
+.mat-btn,
+.trivia-opt,
+.studio-select,
+.studio-input {
+  border-radius: 16px;
+}
+
+/* Kartu 9 jenis omamori: tepi lembut seperti bantal bubble */
+.flip-front,
+.flip-back {
+  border-radius: 24px;
+}
+
+/* Kartu profil tim ikut lembut */
+.member-card {
+  border-radius: 22px;
+  border: 1px solid var(--sakura-border);
+}
+
+/* Daftar era di samping: sudut halus tanpa kotak tajam */
+.era-nav {
+  border-top: none;
+  gap: 6px;
+}
+
+.era-btn {
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 11px 14px;
+}
+
+.era-btn:hover {
+  background: var(--shiro);
+  border-color: var(--line-ghost);
+}
+
+.era-btn.active {
+  background: var(--shiro);
+  border: 1px solid var(--sakura-border);
+  border-left: 3.5px solid var(--shu);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Glosarium hover bubble lembut */
+.gloss-card {
+  border-radius: 14px;
+}
+
+.gloss-card.active {
+  background: var(--sakura);
+  border-left: 3px solid var(--shu);
+}
+
+/* Kelopak sakura lembut melayang juga di area hero halaman utama */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-petals .ambient-petal {
+  width: 10px;
+  height: 14px;
+  opacity: 0.36;
+}
+
+[data-theme="dark"] .hero-petals .ambient-petal {
+  opacity: 0.20;
+}
+
+/* Aksen hanko & booth divider selaras pink pastel cold */
+.booth-meta-grid {
+  border-top: 1px solid var(--sakura-border);
+}
+/* =====================================================================
+   SECTION 08 · PHOTOBOX PROMO CARD (PINK PASTEL COLD BUBBLE)
+   ===================================================================== */
+.photobox-promo-card {
+  display: grid;
+  grid-template-columns: 1fr 196px;
+  gap: 28px;
+  align-items: center;
+  background: var(--shiro);
+  border: 1px solid var(--sakura-border);
+  border-radius: 26px;
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.42s var(--ease-smooth), box-shadow 0.42s var(--ease-smooth), background-color 0.55s var(--ease-smooth);
+}
+
+.photobox-promo-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.photobox-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.photobox-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--shu);
+  background: var(--sakura);
+  border: 1px solid var(--sakura-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+
+.photobox-promo-info h3 {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.45rem;
+  color: var(--sumi);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.photobox-promo-info p {
+  font-size: 0.92rem;
+  color: var(--hai);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.photobox-theme-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.photobox-theme-chips span {
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 90, 120, 0.12);
+}
+
+.photobox-promo-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.photobox-privacy-note {
+  font-size: 0.76rem;
+  color: var(--hai);
+}
+
+/* Ilustrasi mini photostrip di sisi kanan */
+.photobox-mini-strip {
+  background: var(--sakura);
+  border: 1.5px solid var(--sakura-border);
+  border-radius: 16px;
+  padding: 12px 11px 10px;
+  box-shadow: 0 12px 28px rgba(108, 66, 102, 0.12);
+  transform: rotate(2.2deg);
+  transition: transform 0.45s var(--ease-spring);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.photobox-promo-card:hover .photobox-mini-strip {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.mini-strip-head {
+  text-align: center;
+  line-height: 1.2;
+  padding-bottom: 2px;
+}
+
+.mini-strip-head span {
+  display: block;
+  font-size: 0.56rem;
+  color: var(--shu);
+  letter-spacing: 0.12em;
+}
+
+.mini-strip-head strong {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.72rem;
+  color: var(--sumi);
+}
+
+.mini-strip-slot {
+  height: 54px;
+  border-radius: 8px;
+  background: var(--shiro);
+  border: 1px solid var(--line-ghost);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.8rem;
+  color: var(--hai);
+}
+
+.mini-strip-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  border-top: 1px dashed var(--sakura-border);
+}
+
+.mini-hanko {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--shu);
+  border: 1.5px solid var(--shu);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
+.mini-qr-dot {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--sumi);
+  background: var(--shiro);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+
+@media (max-width: 780px) {
+  .photobox-promo-card {
+    grid-template-columns: 1fr;
+    padding: 22px 18px;
+    gap: 20px;
+  }
+
+  .photobox-mini-strip {
+    max-width: 170px;
+    margin: 0 auto;
+    transform: rotate(0deg);
+  }
+}
+/* =====================================================================
+   PERBAIKAN RESPONSIF ANDROID, IPHONE, TABLET & LAPTOP (v13)
+   ===================================================================== */
+
+/* 1. Pastikan sudut foto arsip hero melengkung rata di keempat sudut pada Android & iOS */
+.hero-photo-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  transform: translateZ(0);
+}
+
+.hero-photo-frame img,
+.hero-photo img {
+  border-radius: 16px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* 2. Rapikan baris navigasi langkah (Sebelumnya · 01 / 05 · Berikutnya) agar sejajar 1 baris di HP */
+.step-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ctrl-count {
+  white-space: nowrap;
+  text-align: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-controls .ctrl-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .step-controls {
+    gap: 6px;
+  }
+
+  .step-controls .ctrl-btn {
+    padding: 8px 12px;
+    font-size: 0.76rem;
+  }
+
+  .ctrl-count {
+    font-size: 0.8rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    font-size: 0.86rem;
+    padding: 11px 18px;
+  }
+}
+
+/* 3. Pastikan partikel kanji & bunga tampil jelas di atas semua layer pada HP */
+.spark-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 200;
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--shu);
+  user-select: none;
+  will-change: transform, opacity;
+  animation: sparkBurst 0.9s var(--ease-smooth) forwards;
 }

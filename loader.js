@@ -1,8 +1,14 @@
 (function () {
+  const ASSET_VER = "22";
+
+  function withVer(url) {
+    return url + (url.includes("?") ? "&" : "?") + "v=" + ASSET_VER;
+  }
+
   function loadScript(src) {
     return new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = src;
+      s.src = withVer(src);
       s.onload = resolve;
       s.onerror = reject;
       document.body.appendChild(s);
@@ -15,7 +21,7 @@
       const htmlList = await Promise.all(
         slots.map(async (slot) => {
           const url = slot.getAttribute("data-section");
-          const res = await fetch(url);
+          const res = await fetch(withVer(url), { cache: "no-store" });
           if (!res.ok) throw new Error("Gagal memuat " + url + " (" + res.status + ")");
           return res.text();
         })
@@ -25,6 +31,7 @@
         slot.outerHTML = htmlList[idx];
       });
 
+      await loadScript("js/quiz-bank.js");
       await loadScript("js/main.js");
       await loadScript("js/scroll-reveal.js");
     } catch (err) {

@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=33" />
   <link rel="stylesheet" href="css/scroll-reveal.css?v=33" />
-  <link rel="stylesheet" href="css/guestbook.css?v=34" />
 </head>
 <body class="gate-locked">
   <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
@@ -160,17 +159,222 @@
 
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
-  <div class="irasshaimase-banner" id="irasshaimaseBanner" role="status" aria-live="polite">
-    <div class="irasshaimase-jp" id="irasshaimaseJp">いらっしゃいませ！</div>
-    <div class="irasshaimase-sub" id="irasshaimaseSub">Selamat datang di Omamori no Sekai</div>
-  </div>
-
   <footer>
     <span>Arsip &amp; Panduan Pameran Budaya Jepang</span>
     <button type="button" class="ctrl-btn" id="replayGateBtn" style="font-size:0.75rem;padding:4px 10px;">Buka Pembukaan ↻</button><span>Omamori no Sekai · お守りの世界</span>
   </footer>
 
   <script src="js/loader.js?v=33"></script>
-  <script src="js/guestbook.js?v=34"></script>
+
+  <!-- NOTIFIKASI SAPAAN IRASSHAIMASE (TERISOLASI PENUH, TIDAK UBAH FILE LAIN) -->
+  <div class="irasshaimase-banner" id="irasshaimaseBanner" role="status" aria-live="polite">
+    <div class="irasshaimase-jp" id="irasshaimaseJp">いらっしゃいませ！</div>
+    <div class="irasshaimase-sub" id="irasshaimaseSub">Selamat datang di Omamori no Sekai</div>
+  </div>
+
+  <style id="guestbookAddonStyle">
+    .gate-guest-wrap {
+      width: 100%;
+      margin: 2px auto 2px;
+      position: relative;
+      z-index: 6;
+      flex-shrink: 0;
+    }
+
+    .gate-guest-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: clamp(8px, 1.35vh, 11px) 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line, rgba(196, 87, 136, 0.34));
+      background: var(--kinari, #fbf6f9);
+      color: var(--sumi, #251f2f);
+      font-family: "Noto Sans JP", system-ui, sans-serif;
+      font-size: clamp(0.8rem, 1.55vh, 0.86rem);
+      text-align: center;
+      outline: none;
+      box-shadow: 0 3px 10px rgba(108, 66, 102, 0.05);
+      transition: border-color 0.25s var(--ease-smooth, ease),
+                  box-shadow 0.25s var(--ease-smooth, ease),
+                  background-color 0.25s var(--ease-smooth, ease);
+    }
+
+    .gate-guest-input::placeholder {
+      color: var(--hai, #695f75);
+      opacity: 0.8;
+    }
+
+    .gate-guest-input:focus {
+      border-color: var(--shu, #c45788);
+      background: var(--shiro, #ffffff);
+      box-shadow: 0 0 0 3px var(--shu-soft, rgba(196, 87, 136, 0.18));
+    }
+
+    .irasshaimase-banner {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px) scale(0.96);
+      z-index: 10050;
+      width: max-content;
+      max-width: calc(100vw - 28px);
+      padding: 12px 24px;
+      border-radius: 18px;
+      text-align: center;
+      background: var(--shiro, #ffffff);
+      border: 1.5px solid var(--line, rgba(196, 87, 136, 0.32));
+      box-shadow: var(--shadow-dialog, 0 14px 32px rgba(45, 26, 36, 0.16));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)),
+                  transform 0.45s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)),
+                  visibility 0.45s ease;
+    }
+
+    .irasshaimase-banner.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .irasshaimase-jp {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--shu, #c45788);
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+    }
+
+    .irasshaimase-sub {
+      margin-top: 2px;
+      font-family: "Noto Sans JP", system-ui, sans-serif;
+      font-size: 0.78rem;
+      color: var(--hai, #695f75);
+    }
+
+    @media (max-width: 480px) {
+      .irasshaimase-banner {
+        top: 66px;
+        padding: 10px 16px;
+      }
+      .irasshaimase-jp {
+        font-size: 0.98rem;
+      }
+      .irasshaimase-sub {
+        font-size: 0.74rem;
+      }
+    }
+  </style>
+
+  <script id="guestbookAddonScript">
+    (function () {
+      // Kalau sudah deploy Apps Script, tempel URL .../exec di bawah ini.
+      // Kalau dibiarkan begini, kolom nama & notifikasi Irasshaimase tetap jalan 100% normal.
+      const SCRIPT_URL = "TEMPEL_URL_WEB_APP_KAMU_DI_SINI";
+
+      const guestWrap = document.getElementById("gateGuestWrap");
+      const guestInput = document.getElementById("gateGuestInput");
+      const enterBtn = document.getElementById("gateEnterBtn");
+      const replayBtn = document.getElementById("replayGateBtn");
+      const banner = document.getElementById("irasshaimaseBanner");
+      const bannerJp = document.getElementById("irasshaimaseJp");
+      const bannerSub = document.getElementById("irasshaimaseSub");
+
+      if (!guestInput || !enterBtn || !banner || !bannerJp || !bannerSub) return;
+
+      let showTimer = null;
+      let hideTimer = null;
+
+      function detectDevice() {
+        const ua = navigator.userAgent || "";
+        if (/tablet|ipad/i.test(ua)) return "Tablet";
+        if (/mobile|android|iphone/i.test(ua)) return "HP";
+        return "Laptop/PC";
+      }
+
+      function showIrasshaimase(nama) {
+        if (nama) {
+          bannerJp.textContent = "いらっしゃいませ、" + nama + "さん！";
+          bannerSub.textContent = "Irasshaimase, " + nama + "-san! Selamat datang di Omamori no Sekai";
+        } else {
+          bannerJp.textContent = "いらっしゃいませ！";
+          bannerSub.textContent = "Irasshaimase! Selamat datang di Omamori no Sekai";
+        }
+
+        clearTimeout(showTimer);
+        clearTimeout(hideTimer);
+
+        showTimer = setTimeout(function () {
+          banner.classList.add("show");
+          hideTimer = setTimeout(function () {
+            banner.classList.remove("show");
+          }, 3800);
+        }, 620);
+      }
+
+      function saveToGoogleSheets(nama) {
+        if (!nama) return;
+        try {
+          const log = JSON.parse(localStorage.getItem("omamori_guestbook_log") || "[]");
+          log.push({ waktu: new Date().toLocaleString("id-ID"), nama: nama, perangkat: detectDevice() });
+          localStorage.setItem("omamori_guestbook_log", JSON.stringify(log));
+        } catch (err) {}
+
+        if (!SCRIPT_URL || SCRIPT_URL.indexOf("https://script.google.com/") !== 0) return;
+
+        try {
+          const payload = new URLSearchParams();
+          payload.append("nama", nama);
+          payload.append("perangkat", detectDevice());
+
+          fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: payload
+          }).catch(function () {});
+        } catch (err) {}
+      }
+
+      [guestWrap, guestInput].forEach(function (el) {
+        if (!el) return;
+        ["click", "mousedown", "pointerdown", "touchstart"].forEach(function (evt) {
+          el.addEventListener(evt, function (e) {
+            e.stopPropagation();
+          });
+        });
+      });
+
+      guestInput.addEventListener("keydown", function (e) {
+        e.stopPropagation();
+        if (e.key === "Enter") {
+          e.preventDefault();
+          guestInput.blur();
+          enterBtn.click();
+        }
+      });
+
+      enterBtn.addEventListener("click", function () {
+        const nama = guestInput.value.trim();
+        if (nama) {
+          try {
+            localStorage.setItem("omamori_visitor_name", nama);
+          } catch (err) {}
+          saveToGoogleSheets(nama);
+        }
+        showIrasshaimase(nama);
+      });
+
+      if (replayBtn) {
+        replayBtn.addEventListener("click", function () {
+          guestInput.value = "";
+          clearTimeout(showTimer);
+          clearTimeout(hideTimer);
+          banner.classList.remove("show");
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -1,47 +1,56 @@
-/* Scroll-reveal mulus di HP (tanpa blur biar enteng & anti lag) */
+/* =====================================================================
+   ANIMASI TRANSISI SCROLL LEMBUT + BLUR TIPIS BERULANG (v31 FINAL)
+   Aman untuk 3D Flip Card, Replika 3D, 3D Tilt, Hover, & HP lama
+   ===================================================================== */
+
 .reveal,
 .reveal-item {
-  filter: none;
-  transform: translateY(32px) scale(0.985);
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
-    transform 0.92s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
-  will-change: opacity, transform;
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+    transform 0.86s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+    filter 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Blur tipis 1.5px di animasi scroll khusus layar laptop/desktop */
-@media (hover: hover) and (pointer: fine) {
-  .reveal,
-  .reveal-item {
-    filter: blur(1.5px);
-    transition:
-      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
-      transform 0.92s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
-      filter 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
+/* Saat di luar layar: sembunyi + meluncur + blur tipis */
+.reveal:not(.visible),
+.reveal-item:not(.visible) {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0) scale(0.986);
+  filter: blur(1.6px);
+  will-change: opacity, transform, filter;
+  transition-delay: 0ms;
+}
+
+/* Di layar laptop/desktop blur sedikit lebih lembut (2.6px) */
+@media (min-width: 821px) {
+  .reveal:not(.visible),
+  .reveal-item:not(.visible) {
+    transform: translate3d(0, 36px, 0) scale(0.982);
+    filter: blur(2.6px);
   }
 }
 
-.reveal.visible,
-.reveal-item.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: none;
-}
-
-/* Kalau scroll balik ke atas, elemen meluncur halus dari atas */
+/* Kalau scroll balik ke atas, elemen meluncur turun halus dari atas */
 .reveal.from-top:not(.visible),
 .reveal-item.from-top:not(.visible) {
-  transform: translateY(-30px) scale(0.985);
+  transform: translate3d(0, -28px, 0) scale(0.986);
 }
 
-/* Hilangkan jeda delay saat elemen di-reset di luar layar */
-.reveal:not(.visible),
-.reveal-item:not(.visible),
+/* Hilangkan jeda stagger saat garis section di-reset di luar layar */
 section.reveal:not(.visible)::after {
   transition-delay: 0ms;
 }
 
-/* Efek kaca buram tipis (5px) yang aman di header & pop-up modal */
+/* Saat sudah tampil dan diarahkan kursor: respons hover & 3D tilt instan tanpa delay stagger */
+.reveal-item.visible:hover {
+  transition-delay: 0ms;
+  transition-duration: 0.35s;
+}
+
+/* Efek kaca buram tipis (5px) yang enteng di header & pop-up modal */
 header {
   background: var(--header-bg);
   backdrop-filter: blur(5px);

@@ -1,0 +1,134 @@
+/* =========================================================================
+   OMAMORI NO SEKAI - ADD-ON KOLOM NAMA & NOTIFIKASI IRASSHAIMASE
+   Terisolasi penuh: tidak mengubah logo, tirai, animasi, atau layout lama.
+   ========================================================================= */
+
+.gate-guest-wrap {
+  width: 100%;
+  max-width: 310px;
+  margin: 6px auto 8px;
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.gate-guest-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(196, 87, 136, 0.3);
+  background: #fff9fb;
+  color: #251f2f;
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-size: 0.84rem;
+  text-align: center;
+  outline: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.gate-guest-input::placeholder {
+  color: rgba(105, 95, 117, 0.72);
+}
+
+.gate-guest-input:focus {
+  border-color: var(--shu, #c45788);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(196, 87, 136, 0.14);
+}
+
+[data-theme="dark"] .gate-guest-input {
+  background: #2b201d;
+  border-color: rgba(234, 142, 185, 0.35);
+  color: #f6eee9;
+}
+
+[data-theme="dark"] .gate-guest-input::placeholder {
+  color: rgba(246, 238, 233, 0.58);
+}
+
+[data-theme="dark"] .gate-guest-input:focus {
+  background: #352723;
+  border-color: #ea8eb9;
+  box-shadow: 0 0 0 3px rgba(234, 142, 185, 0.18);
+}
+
+/* Notifikasi sapaan Irasshaimase saat tirai terbuka */
+.irasshaimase-banner {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px) scale(0.96);
+  z-index: 10050;
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  padding: 12px 22px;
+  border-radius: 18px;
+  text-align: center;
+  background: #fffafc;
+  border: 1.5px solid rgba(196, 87, 136, 0.28);
+  box-shadow: 0 12px 28px rgba(45, 26, 36, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.irasshaimase-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.irasshaimase-jp {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--shu, #c45788);
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.irasshaimase-sub {
+  margin-top: 2px;
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: #4a3d44;
+}
+
+[data-theme="dark"] .irasshaimase-banner {
+  background: #2a1f1c;
+  border-color: rgba(234, 142, 185, 0.34);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="dark"] .irasshaimase-jp {
+  color: #f3a6c8;
+}
+
+[data-theme="dark"] .irasshaimase-sub {
+  color: #e6dad3;
+}
+
+@media (max-height: 700px) {
+  .gate-guest-wrap {
+    margin: 4px auto 6px;
+  }
+  .gate-guest-input {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .irasshaimase-banner {
+    top: 66px;
+    padding: 10px 16px;
+  }
+  .irasshaimase-jp {
+    font-size: 1rem;
+  }
+  .irasshaimase-sub {
+    font-size: 0.74rem;
+  }
+}

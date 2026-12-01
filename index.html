@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=33" />
   <link rel="stylesheet" href="css/scroll-reveal.css?v=33" />
+  <link rel="stylesheet" href="css/guestbook.css?v=34" />
 </head>
 <body class="gate-locked">
   <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
@@ -79,6 +80,17 @@
       </div>
       <div class="gate-hint">Ketuk omamori, simbol kanji, atau layar untuk nada Jepang &amp; bunga sakura ✿</div>
 
+      <div class="gate-guest-wrap" id="gateGuestWrap">
+        <input
+          type="text"
+          id="gateGuestInput"
+          class="gate-guest-input"
+          placeholder="Tulis namamu di sini... (opsional)"
+          maxlength="40"
+          autocomplete="off"
+          aria-label="Tulis nama pengunjung"
+        />
+      </div>
       <button type="button" class="gate-enter-btn" id="gateEnterBtn">
         <span>Buka Tirai &amp; Masuk</span>
         <span class="gate-enter-arrow" aria-hidden="true">→</span>
@@ -148,11 +160,17 @@
 
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
+  <div class="irasshaimase-banner" id="irasshaimaseBanner" role="status" aria-live="polite">
+    <div class="irasshaimase-jp" id="irasshaimaseJp">いらっしゃいませ！</div>
+    <div class="irasshaimase-sub" id="irasshaimaseSub">Selamat datang di Omamori no Sekai</div>
+  </div>
+
   <footer>
     <span>Arsip &amp; Panduan Pameran Budaya Jepang</span>
     <button type="button" class="ctrl-btn" id="replayGateBtn" style="font-size:0.75rem;padding:4px 10px;">Buka Pembukaan ↻</button><span>Omamori no Sekai · お守りの世界</span>
   </footer>
 
   <script src="js/loader.js?v=33"></script>
+  <script src="js/guestbook.js?v=34"></script>
 </body>
 </html>

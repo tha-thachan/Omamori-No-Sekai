@@ -1,0 +1,96 @@
+/* =========================================================================
+   OMAMORI NO SEKAI - ADD-ON KOLOM NAMA & NOTIFIKASI IRASSHAIMASE (v34)
+   Terisolasi penuh: tidak mengubah logo, tirai, animasi, atau layout lama.
+   ========================================================================= */
+
+.gate-guest-wrap {
+  width: 100%;
+  margin: 2px auto 2px;
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.gate-guest-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(8px, 1.35vh, 11px) 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line, rgba(196, 87, 136, 0.28));
+  background: var(--kinari, #fbf6f9);
+  color: var(--sumi, #251f2f);
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-size: clamp(0.8rem, 1.55vh, 0.86rem);
+  text-align: center;
+  outline: none;
+  box-shadow: 0 3px 10px rgba(108, 66, 102, 0.04);
+  transition: border-color 0.25s var(--ease-smooth, ease),
+              box-shadow 0.25s var(--ease-smooth, ease),
+              background-color 0.25s var(--ease-smooth, ease);
+}
+
+.gate-guest-input::placeholder {
+  color: var(--hai, #695f75);
+  opacity: 0.78;
+}
+
+.gate-guest-input:focus {
+  border-color: var(--shu, #c45788);
+  background: var(--shiro, #ffffff);
+  box-shadow: 0 0 0 3px var(--shu-soft, rgba(196, 87, 136, 0.16));
+}
+
+/* Notifikasi sapaan Irasshaimase saat tirai selesai terbuka */
+.irasshaimase-banner {
+  position: fixed;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px) scale(0.96);
+  z-index: 10050;
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  padding: 12px 22px;
+  border-radius: 18px;
+  text-align: center;
+  background: var(--shiro, #ffffff);
+  border: 1.5px solid var(--line, rgba(196, 87, 136, 0.28));
+  box-shadow: var(--shadow-dialog, 0 14px 32px rgba(45, 26, 36, 0.16));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)),
+              transform 0.45s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.irasshaimase-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.irasshaimase-jp {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--shu, #c45788);
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.irasshaimase-sub {
+  margin-top: 2px;
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--hai, #695f75);
+}
+
+@media (max-width: 480px) {
+  .irasshaimase-banner {
+    top: 66px;
+    padding: 10px 16px;
+  }
+  .irasshaimase-jp {
+    font-size: 0.98rem;
+  }
+  .irasshaimase-sub {
+    font-size: 0.74rem;
+  }
+}
